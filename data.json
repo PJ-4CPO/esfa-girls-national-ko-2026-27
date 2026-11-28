@@ -1,11 +1,11 @@
 {
   "state": {
     "competition": "ESFA U11 Girls Inter-Association / National KO 2026/27",
-    "as_of": "2026-11-21",
+    "as_of": "2026-11-28",
     "teams_in_draw": 45,
     "round1_matches": 13,
     "round1_byes": 19,
-    "official_results_published": 22,
+    "official_results_published": 24,
     "baseline_model": {
       "version": "V2.0",
       "status": "Frozen"
@@ -517,12 +517,12 @@
     ]
   ],
   "public_progression": {
-    "Newbury": "Beat Oxford City 4–3; awarded the Barnet tie after Barnet conceded; away to Swansea in Round Three. Match date TBC; play-by deadline 28 November."
+    "Newbury": "Beat Oxford City 4–3; awarded the Barnet tie after Barnet conceded; won 7–2 away at Swansea on 28 November. Through to the quarter-finals; draw and date TBC."
   },
   "source": {
     "name": "English Schools’ Football Association (ESFA)",
     "url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
-    "verified": "2026-11-14",
+    "verified": "2026-11-28",
     "cross_check_url": "https://www.gpsfa.com/cups/regional-competitons/"
   },
   "round2": [
@@ -762,10 +762,14 @@
       "3.01",
       "Maidstone",
       "Canterbury",
-      null,
-      null,
+      0,
+      4,
       {
-        "detail": "Play by 28 Nov 2026"
+        "detail": "28 Nov 2026",
+        "matchDate": "2026-11-28",
+        "resultType": "played",
+        "resultStatus": "FT",
+        "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946"
       }
     ],
     [
@@ -775,7 +779,8 @@
       null,
       null,
       {
-        "detail": "Play by 28 Nov 2026"
+        "detail": "29 Nov 2026",
+        "matchDate": "2026-11-29"
       }
     ],
     [
@@ -795,7 +800,8 @@
       null,
       null,
       {
-        "detail": "Play by 28 Nov 2026"
+        "detail": "29 Nov 2026",
+        "matchDate": "2026-11-29"
       }
     ],
     [
@@ -805,7 +811,8 @@
       null,
       null,
       {
-        "detail": "Play by 28 Nov 2026"
+        "detail": "28 Nov 2026",
+        "matchDate": "2026-11-28"
       }
     ],
     [
@@ -815,7 +822,8 @@
       null,
       null,
       {
-        "detail": "Play by 28 Nov 2026"
+        "detail": "28 Nov 2026",
+        "matchDate": "2026-11-28"
       }
     ],
     [
@@ -825,17 +833,22 @@
       null,
       null,
       {
-        "detail": "Play by 28 Nov 2026"
+        "detail": "28 Nov 2026",
+        "matchDate": "2026-11-28"
       }
     ],
     [
       "3.08",
       "Swansea",
       "Newbury",
-      null,
-      null,
+      2,
+      7,
       {
-        "detail": "Play by 28 Nov 2026"
+        "detail": "28 Nov 2026",
+        "matchDate": "2026-11-28",
+        "resultType": "played",
+        "resultStatus": "FT",
+        "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946"
       }
     ]
   ],

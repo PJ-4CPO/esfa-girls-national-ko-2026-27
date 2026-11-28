@@ -296,6 +296,32 @@
       "source_url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
       "independently_rechecked_on": "2026-11-14",
       "verification_status": "verified_official_esfa"
+    },
+    {
+      "tie": "3.01",
+      "home": "Maidstone",
+      "away": "Canterbury",
+      "home_score": 0,
+      "away_score": 4,
+      "match_date": "2026-11-28",
+      "result_status": "FT",
+      "source_type": "competition_organiser",
+      "source_url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+      "independently_rechecked_on": "2026-11-28",
+      "verification_status": "verified_official_esfa"
+    },
+    {
+      "tie": "3.08",
+      "home": "Swansea",
+      "away": "Newbury",
+      "home_score": 2,
+      "away_score": 7,
+      "match_date": "2026-11-28",
+      "result_status": "FT",
+      "source_type": "competition_organiser",
+      "source_url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+      "independently_rechecked_on": "2026-11-28",
+      "verification_status": "verified_official_esfa"
     }
   ],
   "candidate_sources": [
@@ -430,5 +456,20 @@
       "basis": "Earlier ESFA confirmation in this conversation and Paul's confirmation Barnet conceded"
     }
   ],
-  "progression_policy": "progression-policy.json"
+  "progression_policy": "progression-policy.json",
+  "round3_review": {
+    "checked_on": "2026-11-28",
+    "source_url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+    "method": "Live official draw inspected in browser; Round Three expanded.",
+    "confirmed_results": [
+      "Maidstone 0–4 Canterbury",
+      "Swansea 2–7 Newbury"
+    ],
+    "notes": [
+      "Both results explicitly marked FT. The other six ties show default 0–0 without FT and remain unscored in the tracker.",
+      "Hull–Leeds and Newcastle–Barnsley have agreed fixture date 29 November; Liverpool–Rugby, Merton–SE Essex and Bolton–Stockport have fixture date 28 November. Brighton–Bexley has no fixture date.",
+      "Quarter-final field partially confirmed: Canterbury and Newbury; no pairings or dates published.",
+      "GPSFA regional draw, information board and girls league checked on 28 November: no additional verified tracked girls results found; secondary listing had not supplied these two results."
+    ]
+  }
 }

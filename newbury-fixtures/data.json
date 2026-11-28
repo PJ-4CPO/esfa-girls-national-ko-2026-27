@@ -1,7 +1,7 @@
 {
   "state": {
     "title": "Newbury District U11 Girls — Fixtures & Results 2026/27",
-    "as_of": "2026-11-26",
+    "as_of": "2026-11-28",
     "scope": "Only Newbury's district representative girls' matches in the tracked competitions. Dates and scores reflect existing source records; future fixtures may move.",
     "quality": "Verified results are separated from scheduled, tentative, postponed and projected items."
   },
@@ -260,16 +260,16 @@
     },
     {
       "id": "NB-23",
-      "date": null,
+      "date": "2026-11-28",
       "competition": "ESFA Girls’ National Knockout",
       "home": "Swansea",
       "away": "Newbury",
-      "home_score": null,
-      "away_score": null,
-      "status": "tentative",
-      "note": "Round Three · Play-by deadline: 28 November. Expected on 28 November; match date and kickoff awaiting confirmation.",
-      "expected_date": "2026-11-28",
-      "play_by": "2026-11-28"
+      "home_score": 2,
+      "away_score": 7,
+      "status": "completed",
+      "note": "Round Three · Official ESFA result · Morriston LC",
+      "play_by": "2026-11-28",
+      "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946"
     },
     {
       "id": "NB-24",

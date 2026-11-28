@@ -43,7 +43,7 @@
     document.querySelectorAll('[data-view]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
     render();
   }));
-  fetch('data.json?v=20261122-sevens').then(r=>{if(!r.ok)throw Error('Fixtures unavailable');return r.json()}).then(data=>{
+  fetch('data.json?v=20261128-results').then(r=>{if(!r.ok)throw Error('Fixtures unavailable');return r.json()}).then(data=>{
     entries=data.entries;
     document.getElementById('completed').textContent=entries.filter(x=>x.status==='completed').length;
     document.getElementById('future').textContent=entries.filter(x=>['scheduled','tentative','provisional','conditional'].includes(x.status)).length;
@@ -51,3 +51,4 @@
     render();
   }).catch(()=>{root.textContent='The fixture list could not be loaded. Please refresh the page.';});
 })();
+

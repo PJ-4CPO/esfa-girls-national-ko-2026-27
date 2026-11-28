@@ -86,9 +86,17 @@
       }
       if(competition==='cup') return reply('Counties Cup: the published draw includes Round One, quarter-finals, semi-finals and final. These are draw stages; they are not all completed.',data.cup.rounds.map(r=>`${r.name} · ${dateLabel(r.date)}${r.venue?' · '+r.venue:''}`),pages.cup);
       const rows=data.national.round3;
-      if(/which teams|who.*through|who.*quarter/.test(q)) return reply('The latest stored National Cup draw is Round Three (last 16). A quarter-final field is not yet recorded.',rows.map(r=>`${r[1]} v ${r[2]}`),pages.national);
+      const roundWinner=r=>Number.isInteger(r[3])&&Number.isInteger(r[4])?(r[3]>r[4]?r[1]:r[4]>r[3]?r[2]:r[5]?.winner):r[5]?.winner;
+      const qualifiers=rows.map(roundWinner).filter(Boolean);
+      if(/which teams|who.*through|who.*quarter/.test(q)) return qualifiers.length
+        ?reply(`Confirmed National Cup quarter-finalists so far: ${qualifiers.join(' and ')}. ${rows.length-qualifiers.length} Round Three ties remain unresolved. Quarter-final pairings and dates are not yet recorded.`,rows.filter(roundWinner).map(r=>`${r[1]} ${Number.isInteger(r[3])?`${r[3]}–${r[4]}`:'v'} ${r[2]} · ${roundWinner(r)} through`),pages.national)
+        :reply('The latest stored National Cup draw is Round Three (last 16). A quarter-final field is not yet recorded.',rows.map(r=>`${r[1]} v ${r[2]}`),pages.national);
       const advanced=data.matches.filter(m=>m.status==='advanced'&&m.winner===team&&(!competition||m.competition===competition));
       const tie=rows.find(r=>[canonical(r[1]),canonical(r[2])].includes(team));
+      if(tie&&roundWinner(tie)) {
+        const won=canonical(roundWinner(tie))===team;
+        return reply(`${team} ${won?'are through to the National Cup quarter-finals':'were eliminated in National Cup Round Three'}. ${tie[1]} ${Number.isInteger(tie[3])?`${tie[3]}–${tie[4]}`:'v'} ${tie[2]}.${won?' Quarter-final opponent and date TBC.':''}`,[],pages.national);
+      }
       return reply(`${advanced.length?`${team} have ${advanced.length} recorded advancement(s) without a played score. `:''}${tie?`${team} are in the published National Cup Round Three draw against ${canonical(tie[1])===team?tie[2]:tie[1]}. The play-by deadline is ${dateLabel(data.national.round_dates.round3.playBy)}; this is not a confirmed match date.`:'No later National Cup round is recorded for this team.'}`,advanced.map(m=>`${m.home} v ${m.away} · ${m.winner} advanced; no played score`),pages.national);
     }
     let matches=data.matches.filter(m=>[m.home,m.away].includes(team)&&(!competition||m.competition===competition));
@@ -131,3 +139,4 @@
   }
   return {build,answer,describe};
 });
+

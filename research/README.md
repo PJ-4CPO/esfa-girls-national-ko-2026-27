@@ -72,3 +72,14 @@ Schedule-only coverage in Newbury Fixtures: 12 December 2026 and 17 April 2027. 
 - Recorded played results in Counties Cup and Newbury Fixtures, resolved the two quarter-final pairings and added Gloucester v Newbury (NB-26) to Newbury’s chronological schedule. Existing winner links determine the completed Round One and current quarter-final stage automatically.
 - Ask the tracker reads the updated feeds: Newbury now have 7 wins, 1 draw and 4 losses in 12 recorded played matches, plus the Barnet advancement. Regression checks updated for the new results.
 - Source checked 26 November: https://www.gpsfa.com/southern-counties-cup/ (girls’ section). No new National Cup score, league result, Sevens draw or girls’ venue verified. Sevens entries remain schedule-only with venue/opponents TBC.
+
+
+
+## 28 November 2026 — National Cup third-round results
+- Official ESFA live draw explicitly marks Maidstone 0–4 Canterbury and Swansea 2–7 Newbury FT, both dated 28 November.
+- Updated National Cup cards and Newbury fixture NB-23. Newbury and Canterbury are confirmed quarter-finalists; pairings and dates remain TBC. Six other third-round ties remain unscored; default 0–0 entries without FT are not results.
+- Recorded published match dates separately from play-by deadlines: Hull–Leeds and Newcastle–Barnsley 29 November; Maidstone–Canterbury, Liverpool–Rugby, Merton–SE Essex, Bolton–Stockport and Swansea–Newbury 28 November. Brighton–Bexley has no confirmed fixture date.
+- Newbury season record: 8 wins, 1 draw, 4 losses from 13 played matches, plus the separate Barnet advancement; 35 goals for, 20 against, four clean sheets.
+- Updated tournament journey and Ask the tracker progression answers so a completed Round Three win is recognised as quarter-final qualification without inventing a draw. Existing visual design and archived forecasts retained.
+- Cross-checks: GPSFA regional draw, information board and girls league checked today; no additional verified tracked girls scores found. Official ESFA results take precedence over the lagging secondary listing.
+- Source: https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946 (Round Three, live browser inspection, 28 November).
