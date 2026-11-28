@@ -83,3 +83,10 @@ Schedule-only coverage in Newbury Fixtures: 12 December 2026 and 17 April 2027. 
 - Updated tournament journey and Ask the tracker progression answers so a completed Round Three win is recognised as quarter-final qualification without inventing a draw. Existing visual design and archived forecasts retained.
 - Cross-checks: GPSFA regional draw, information board and girls league checked today; no additional verified tracked girls scores found. Official ESFA results take precedence over the lagging secondary listing.
 - Source: https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946 (Round Three, live browser inspection, 28 November).
+
+
+## 28 November 2026 — Evening National Cup update
+- Official ESFA Round Three tie 3.05 now explicitly shows Liverpool 9–0 Rugby, FT, dated 28 November (Maghull High School).
+- Added the result and organiser provenance. Tournament journey and Ask the tracker derive three confirmed quarter-finalists (Canterbury, Liverpool, Newbury) and five unresolved ties from the shared feed.
+- No quarter-final pairing or date published; Newbury’s played record is unchanged. Other unresolved default 0–0 entries are not results.
+- Source: https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946 (live official draw inspected 28 November, evening).

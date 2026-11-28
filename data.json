@@ -5,7 +5,7 @@
     "teams_in_draw": 45,
     "round1_matches": 13,
     "round1_byes": 19,
-    "official_results_published": 24,
+    "official_results_published": 25,
     "baseline_model": {
       "version": "V2.0",
       "status": "Frozen"
@@ -808,11 +808,14 @@
       "3.05",
       "Liverpool",
       "Rugby",
-      null,
-      null,
+      9,
+      0,
       {
         "detail": "28 Nov 2026",
-        "matchDate": "2026-11-28"
+        "matchDate": "2026-11-28",
+        "resultType": "played",
+        "resultStatus": "FT",
+        "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946"
       }
     ],
     [
