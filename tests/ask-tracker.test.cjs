@@ -38,7 +38,7 @@ test('unknown and unsupported requests do not invent answers',()=>{
  assert.match(ask('Which team has most wins?').text,/named team/);
 });
 test('cup rounds are not mistaken for completed stages',()=>{
- assert.match(ask('Which teams are through to the quarter finals?').text,/Canterbury and Liverpool and Newbury.*5 Round Three ties remain unresolved/);
+ assert.match(ask('Which teams are through to the quarter finals?').text,/Canterbury and Brighton and Newcastle and Liverpool and Newbury.*3 Round Three ties remain unresolved/);
  assert.match(ask('Counties Cup stage').text,/not all completed/);
  assert.match(ask('Newbury League Cup finals').text,/Champions Trophy.*24 Apr 2027.*Woking/);
 });
@@ -58,7 +58,7 @@ test('published Counties Cup results and next Newbury tie agree across feeds',()
 
 test('National Cup wins agree across feeds and qualify the winners without inventing pairings',()=>{
  const r=feeds[1].round3;
- assert.deepEqual(r.filter(t=>Number.isInteger(t[3])).map(t=>[t[1],t[3],t[4],t[2]]),[['Maidstone',0,4,'Canterbury'],['Liverpool',9,0,'Rugby'],['Swansea',2,7,'Newbury']]);
+ assert.deepEqual(r.filter(t=>Number.isInteger(t[3])).map(t=>[t[1],t[3],t[4],t[2]]),[['Maidstone',0,4,'Canterbury'],['Brighton',3,1,'Bexley'],['Newcastle',2,2,'Barnsley'],['Liverpool',9,0,'Rugby'],['Swansea',2,7,'Newbury']]);
  const nb=feeds[0].entries.find(m=>m.id==='NB-23');
  assert.deepEqual([nb.date,nb.status,nb.home_score,nb.away_score],['2026-11-28','completed',2,7]);
  assert.match(ask('Newbury National Cup stage').text,/through to.*quarter-finals.*Swansea 2–7 Newbury.*opponent and date TBC/);
@@ -68,5 +68,21 @@ test('National Cup wins agree across feeds and qualify the winners without inven
  assert.match(ask('Canterbury National Cup stage').text,/through to.*quarter-finals.*Maidstone 0–4 Canterbury/);
  assert.match(ask('Newbury National Cup wins').text,/2 wins, 0 draws and 0 losses from 2/);
  assert.equal(data.matches.filter(m=>m.home==='Swansea'&&m.away==='Newbury').length,1);
- assert.equal(r.filter(t=>t[3]===null&&t[4]===null).length,5);
+ assert.equal(r.filter(t=>t[3]===null&&t[4]===null).length,3);
+});
+
+
+test('Newcastle shootout winner is distinct from the drawn match score',()=>{
+ const tie=feeds[1].round3.find(t=>t[0]==='3.04');
+ assert.deepEqual(tie.slice(3,5),[2,2]);
+ assert.deepEqual(tie[5].penalties,{home:3,away:2});
+ assert.equal(tie[5].winner,'Newcastle');
+ assert.match(ask('Newcastle National Cup stage').text,/through to.*quarter-finals.*2–2.*won 3–2 on penalties/);
+ assert.match(ask('Barnsley National Cup stage').text,/eliminated.*2–2.*Newcastle won 3–2 on penalties/);
+ assert.match(ask('Newcastle National Cup results').items.join(' '),/2–2 Barnsley.*won 3–2 on penalties after extra time/);
+ assert.equal(data.matches.find(m=>m.home==='Newcastle'&&m.away==='Barnsley').status,'completed');
+ const vm=require('node:vm'),sandbox={window:{}};
+ vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../match-outcomes.js'),'utf8'),sandbox);
+ const outcome=sandbox.window.MatchOutcome.classify('Newcastle','Barnsley',2,2,'Newcastle');
+ assert.equal(outcome.home,'win');assert.equal(outcome.away,'loss');assert.equal(outcome.draw,false);
 });

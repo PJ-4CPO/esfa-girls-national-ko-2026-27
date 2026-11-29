@@ -90,3 +90,12 @@ Schedule-only coverage in Newbury Fixtures: 12 December 2026 and 17 April 2027. 
 - Added the result and organiser provenance. Tournament journey and Ask the tracker derive three confirmed quarter-finalists (Canterbury, Liverpool, Newbury) and five unresolved ties from the shared feed.
 - No quarter-final pairing or date published; Newbury’s played record is unchanged. Other unresolved default 0–0 entries are not results.
 - Source: https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946 (live official draw inspected 28 November, evening).
+
+
+
+## 29 November 2026 — Brighton and Newcastle quarter-final qualification
+- Official ESFA Round Three confirms Brighton 3–1 Bexley (28 November) and Newcastle 2–2 Barnsley after extra time (29 November), Newcastle winning the shootout 3–2.
+- Match score and penalty score stored separately; Newcastle is the explicit winner. Result card retains white 2–2 score, winner/loser edge colours and a compact penalty explanation; it is not an awarded tie.
+- Tournament journey and question assistant now derive five quarter-finalists: Canterbury, Brighton, Newcastle, Liverpool and Newbury. Three ties remain unresolved. No quarter-final pairings or dates invented.
+- Updated question answers and regression checks for shootout progression and the played draw. Newbury season totals unchanged.
+- Source: https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946 (live browser draw inspected 29 November).

@@ -335,6 +335,37 @@
       "source_url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
       "independently_rechecked_on": "2026-11-28",
       "verification_status": "verified_official_esfa"
+    },
+    {
+      "tie": "3.03",
+      "home": "Brighton",
+      "away": "Bexley",
+      "home_score": 3,
+      "away_score": 1,
+      "match_date": "2026-11-28",
+      "result_status": "FT",
+      "source_type": "competition_organiser",
+      "source_url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+      "independently_rechecked_on": "2026-11-29",
+      "verification_status": "verified_official_esfa"
+    },
+    {
+      "tie": "3.04",
+      "home": "Newcastle",
+      "away": "Barnsley",
+      "home_score": 2,
+      "away_score": 2,
+      "match_date": "2026-11-29",
+      "result_status": "AET",
+      "winner": "Newcastle",
+      "penalties": {
+        "home": 3,
+        "away": 2
+      },
+      "source_type": "competition_organiser",
+      "source_url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+      "independently_rechecked_on": "2026-11-29",
+      "verification_status": "verified_official_esfa"
     }
   ],
   "candidate_sources": [
@@ -471,19 +502,21 @@
   ],
   "progression_policy": "progression-policy.json",
   "round3_review": {
-    "checked_on": "2026-11-28",
+    "checked_on": "2026-11-29",
     "source_url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
     "method": "Live official draw inspected in browser; Round Three expanded.",
     "confirmed_results": [
       "Maidstone 0–4 Canterbury",
-      "Swansea 2–7 Newbury",
-      "Liverpool 9–0 Rugby"
+      "Brighton 3–1 Bexley",
+      "Newcastle 2–2 Barnsley AET; Newcastle won 3–2 on penalties",
+      "Liverpool 9–0 Rugby",
+      "Swansea 2–7 Newbury"
     ],
     "notes": [
-      "Three results explicitly marked FT. The other five ties show default 0–0 without FT and remain unscored in the tracker.",
-      "Hull–Leeds and Newcastle–Barnsley have agreed fixture date 29 November; Liverpool–Rugby, Merton–SE Essex and Bolton–Stockport have fixture date 28 November. Brighton–Bexley has no fixture date.",
-      "Quarter-final field partially confirmed: Canterbury, Liverpool and Newbury; no pairings or dates published.",
-      "GPSFA regional draw, information board and girls league checked on 28 November: no additional verified tracked girls results found; secondary listing had not supplied these two results."
+      "Five third-round ties decided; Hull–Leeds, Merton–SE Essex and Bolton–Stockport still show default zeroes without result status and remain unscored.",
+      "Newcastle qualified on penalties after a 2–2 draw after extra time; retain match and shootout scores separately.",
+      "Confirmed quarter-finalists: Canterbury, Brighton, Newcastle, Liverpool, Newbury. Pairings and dates not published."
     ]
   }
 }
+

@@ -35,7 +35,7 @@
     for (const [i,rows] of [national.fixtures,national.round2,national.round3].entries()) {
       for(const r of rows) {
         const a=i===0?{home:r[0],away:r[1],hs:r[2],as:r[3],meta:r[6]||{}}:{home:r[1],away:r[2],hs:r[3],as:r[4],meta:r[5]||{}};
-        add({...a,status:Number.isInteger(a.hs)&&Number.isInteger(a.as)?'completed':a.meta.winner?'advanced':'scheduled',winner:a.meta.winner,competition:'national',round:i+1});
+        add({...a,status:Number.isInteger(a.hs)&&Number.isInteger(a.as)?'completed':a.meta.winner?'advanced':'scheduled',winner:a.meta.winner,date:a.meta.matchDate,competition:'national',round:i+1});
       }
     }
     for (const round of cup.rounds) for(const t of round.ties) if(typeof t.home==='string'&&typeof t.away==='string') {
@@ -48,7 +48,7 @@
   function describe(m) {
     const title=m.event?`${m.home} · ${m.event}`:`${m.home} ${scored(m)?`${m.hs}–${m.as}`:'v'} ${m.away}`;
     const date=m.date?dateLabel(m.date):m.expected?`Expected ${dateLabel(m.expected)}; date TBC`:m.playBy?`Date TBC; play by ${dateLabel(m.playBy)}`:'Date TBC';
-    return `${title} · ${labels[m.competition]} · ${date}${m.status==='advanced'?' · Advanced without a played score':m.status==='postponed'?' · Postponed':''}`;
+    return `${title}${m.meta?.penalties?` · ${m.winner} won ${m.meta.penalties.home}–${m.meta.penalties.away} on penalties after extra time`:''} · ${labels[m.competition]} · ${date}${m.status==='advanced'?' · Advanced without a played score':m.status==='postponed'?' · Postponed':''}`;
   }
   function answer(data,question,previous={},today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'})) {
     let q=clean(question);
@@ -95,7 +95,7 @@
       const tie=rows.find(r=>[canonical(r[1]),canonical(r[2])].includes(team));
       if(tie&&roundWinner(tie)) {
         const won=canonical(roundWinner(tie))===team;
-        return reply(`${team} ${won?'are through to the National Cup quarter-finals':'were eliminated in National Cup Round Three'}. ${tie[1]} ${Number.isInteger(tie[3])?`${tie[3]}–${tie[4]}`:'v'} ${tie[2]}.${won?' Quarter-final opponent and date TBC.':''}`,[],pages.national);
+        return reply(`${team} ${won?'are through to the National Cup quarter-finals':'were eliminated in National Cup Round Three'}. ${tie[1]} ${Number.isInteger(tie[3])?`${tie[3]}–${tie[4]}`:'v'} ${tie[2]}.${tie[5]?.penalties?` ${tie[5].winner} won ${tie[5].penalties.home}–${tie[5].penalties.away} on penalties after extra time.`:''}${won?' Quarter-final opponent and date TBC.':''}`,[],pages.national);
       }
       return reply(`${advanced.length?`${team} have ${advanced.length} recorded advancement(s) without a played score. `:''}${tie?`${team} are in the published National Cup Round Three draw against ${canonical(tie[1])===team?tie[2]:tie[1]}. The play-by deadline is ${dateLabel(data.national.round_dates.round3.playBy)}; this is not a confirmed match date.`:'No later National Cup round is recorded for this team.'}`,advanced.map(m=>`${m.home} v ${m.away} · ${m.winner} advanced; no played score`),pages.national);
     }
@@ -139,4 +139,5 @@
   }
   return {build,answer,describe};
 });
+
 
