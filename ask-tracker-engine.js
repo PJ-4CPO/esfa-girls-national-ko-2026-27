@@ -48,7 +48,7 @@
   function describe(m) {
     const title=m.event?`${m.home} · ${m.event}`:`${m.home} ${scored(m)?`${m.hs}–${m.as}`:'v'} ${m.away}`;
     const date=m.date?dateLabel(m.date):m.expected?`Expected ${dateLabel(m.expected)}; date TBC`:m.playBy?`Date TBC; play by ${dateLabel(m.playBy)}`:'Date TBC';
-    return `${title}${m.meta?.penalties?` · ${m.winner} won ${m.meta.penalties.home}–${m.meta.penalties.away} on penalties after extra time`:''} · ${labels[m.competition]} · ${date}${m.status==='advanced'?' · Advanced without a played score':m.status==='postponed'?' · Postponed':''}`;
+    return `${title}${m.meta?.penalties?` · ${m.winner} won ${m.winner===m.home?m.meta.penalties.home:m.meta.penalties.away}–${m.winner===m.home?m.meta.penalties.away:m.meta.penalties.home} on penalties after extra time`:''} · ${labels[m.competition]} · ${date}${m.status==='advanced'?' · Advanced without a played score':m.status==='postponed'?' · Postponed':''}`;
   }
   function answer(data,question,previous={},today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'})) {
     let q=clean(question);
@@ -89,13 +89,13 @@
       const roundWinner=r=>Number.isInteger(r[3])&&Number.isInteger(r[4])?(r[3]>r[4]?r[1]:r[4]>r[3]?r[2]:r[5]?.winner):r[5]?.winner;
       const qualifiers=rows.map(roundWinner).filter(Boolean);
       if(/which teams|who.*through|who.*quarter/.test(q)) return qualifiers.length
-        ?reply(`Confirmed National Cup quarter-finalists so far: ${qualifiers.join(' and ')}. ${rows.length-qualifiers.length} Round Three ties remain unresolved. Quarter-final pairings and dates are not yet recorded.`,rows.filter(roundWinner).map(r=>`${r[1]} ${Number.isInteger(r[3])?`${r[3]}–${r[4]}`:'v'} ${r[2]} · ${roundWinner(r)} through`),pages.national)
+        ?reply(`Confirmed National Cup quarter-finalists: ${qualifiers.join(' and ')}. ${qualifiers.length===rows.length?'Round Three is complete.':`${rows.length-qualifiers.length} Round Three ties remain unresolved.`} Quarter-final pairings and dates are not yet recorded.`,rows.filter(roundWinner).map(r=>`${r[1]} ${Number.isInteger(r[3])?`${r[3]}–${r[4]}`:'v'} ${r[2]} · ${roundWinner(r)} through`),pages.national)
         :reply('The latest stored National Cup draw is Round Three (last 16). A quarter-final field is not yet recorded.',rows.map(r=>`${r[1]} v ${r[2]}`),pages.national);
       const advanced=data.matches.filter(m=>m.status==='advanced'&&m.winner===team&&(!competition||m.competition===competition));
       const tie=rows.find(r=>[canonical(r[1]),canonical(r[2])].includes(team));
       if(tie&&roundWinner(tie)) {
         const won=canonical(roundWinner(tie))===team;
-        return reply(`${team} ${won?'are through to the National Cup quarter-finals':'were eliminated in National Cup Round Three'}. ${tie[1]} ${Number.isInteger(tie[3])?`${tie[3]}–${tie[4]}`:'v'} ${tie[2]}.${tie[5]?.penalties?` ${tie[5].winner} won ${tie[5].penalties.home}–${tie[5].penalties.away} on penalties after extra time.`:''}${won?' Quarter-final opponent and date TBC.':''}`,[],pages.national);
+        return reply(`${team} ${won?'are through to the National Cup quarter-finals':'were eliminated in National Cup Round Three'}. ${tie[1]} ${Number.isInteger(tie[3])?`${tie[3]}–${tie[4]}`:'v'} ${tie[2]}.${tie[5]?.penalties?` ${tie[5].winner} won ${tie[5].winner===tie[1]?tie[5].penalties.home:tie[5].penalties.away}–${tie[5].winner===tie[1]?tie[5].penalties.away:tie[5].penalties.home} on penalties after extra time.`:''}${won?' Quarter-final opponent and date TBC.':''}`,[],pages.national);
       }
       return reply(`${advanced.length?`${team} have ${advanced.length} recorded advancement(s) without a played score. `:''}${tie?`${team} are in the published National Cup Round Three draw against ${canonical(tie[1])===team?tie[2]:tie[1]}. The play-by deadline is ${dateLabel(data.national.round_dates.round3.playBy)}; this is not a confirmed match date.`:'No later National Cup round is recorded for this team.'}`,advanced.map(m=>`${m.home} v ${m.away} · ${m.winner} advanced; no played score`),pages.national);
     }
@@ -139,5 +139,6 @@
   }
   return {build,answer,describe};
 });
+
 
 

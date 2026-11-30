@@ -1,11 +1,11 @@
 {
   "state": {
     "competition": "ESFA U11 Girls Inter-Association / National KO 2026/27",
-    "as_of": "2026-11-29",
+    "as_of": "2026-11-30",
     "teams_in_draw": 45,
     "round1_matches": 13,
     "round1_byes": 19,
-    "official_results_published": 27,
+    "official_results_published": 30,
     "baseline_model": {
       "version": "V2.0",
       "status": "Frozen"
@@ -522,7 +522,7 @@
   "source": {
     "name": "English Schools’ Football Association (ESFA)",
     "url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
-    "verified": "2026-11-29",
+    "verified": "2026-11-30",
     "cross_check_url": "https://www.gpsfa.com/cups/regional-competitons/"
   },
   "round2": [
@@ -776,11 +776,14 @@
       "3.02",
       "Hull",
       "Leeds",
-      null,
-      null,
+      2,
+      0,
       {
         "detail": "29 Nov 2026",
-        "matchDate": "2026-11-29"
+        "matchDate": "2026-11-29",
+        "resultType": "played",
+        "resultStatus": "FT",
+        "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946"
       }
     ],
     [
@@ -801,8 +804,8 @@
       "3.04",
       "Newcastle",
       "Barnsley",
-      2,
-      2,
+      1,
+      1,
       {
         "detail": "29 Nov 2026",
         "matchDate": "2026-11-29",
@@ -834,22 +837,33 @@
       "3.06",
       "Merton",
       "SE Essex",
-      null,
-      null,
+      5,
+      2,
       {
         "detail": "28 Nov 2026",
-        "matchDate": "2026-11-28"
+        "matchDate": "2026-11-28",
+        "resultType": "played",
+        "resultStatus": "FT",
+        "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946"
       }
     ],
     [
       "3.07",
       "Bolton",
       "Stockport",
-      null,
-      null,
+      2,
+      2,
       {
         "detail": "28 Nov 2026",
-        "matchDate": "2026-11-28"
+        "matchDate": "2026-11-28",
+        "resultType": "penalties",
+        "resultStatus": "AET",
+        "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+        "winner": "Stockport",
+        "penalties": {
+          "home": 0,
+          "away": 1
+        }
       }
     ],
     [

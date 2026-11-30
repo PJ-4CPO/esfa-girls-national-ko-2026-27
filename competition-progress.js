@@ -25,11 +25,13 @@
       const rounds = [data.fixtures, data.round2, data.round3];
       const dates = data.round_dates ?? {};
       const stageDate = key => roundDate(dates[key] ?? {});
-      const active = rounds.reduce((index, ties, i) => ties?.length ? i : index, 0);
+      let active = rounds.reduce((index, ties, i) => ties?.length ? i : index, 0);
       const decided = data.round3.filter(tie => Number.isInteger(tie[3]) && Number.isInteger(tie[4]) && tie[3] !== tie[4] || tie[5]?.winner);
       const qualifiers = decided.map(tie => tie[5]?.winner || (tie[3] > tie[4] ? tie[1] : tie[2]));
+      const roundComplete = data.round3.length > 0 && decided.length === data.round3.length;
+      if (roundComplete) active = 3;
       return { title: 'Tournament journey', summary: qualifiers.includes('Newbury') ? 'Newbury through to the quarter-finals' : ['Round One', 'Round Two', 'Round Three'][active] + ' draw published',
-        mode: decided.length ? 'Round Three · ' + decided.length + ' of ' + data.round3.length + ' ties decided' : 'Latest published draw', active, earlier: 'Earlier round',
+        mode: roundComplete ? 'Quarter-final draw awaited' : decided.length ? 'Round Three · ' + decided.length + ' of ' + data.round3.length + ' ties decided' : 'Latest published draw', active, earlier: 'Earlier round',
         stages: [
           { label: 'Round One', detail: 'Opening ties · ' + stageDate('round1'), complete: data.fixtures.length > 0 && data.fixtures.every(tie => ['Complete', 'Forfeit'].includes(tie[4])) }, { label: 'Round Two', detail: 'Last 32 · ' + stageDate('round2'), complete: data.round2.length > 0 && data.round2.every(tie => Number.isInteger(tie[3]) || tie[5]?.winner || tie[2] === 'Bye') },
           { label: 'Round Three', detail: 'Last 16 · ' + stageDate('round3'), complete: data.round3.length > 0 && data.round3.every(tie => Number.isInteger(tie[3]) || tie[5]?.winner || tie[2] === 'Bye') }, { label: 'Quarter-finals', detail: 'Last 8 · ' + stageDate('quarterFinals') + (qualifiers.length ? ' · Qualified: ' + qualifiers.join(', ') : '') },
@@ -94,5 +96,6 @@
       .catch(() => { panel.hidden = true; });
   }
 })();
+
 
 

@@ -188,3 +188,12 @@ Replace the separate compact two-column cup draw panels and cup-tie rows with th
 - Tournament journey and question assistant now derive five quarter-finalists: Canterbury, Brighton, Newcastle, Liverpool and Newbury. Three ties remain unresolved. No quarter-final pairings or dates invented.
 - Updated question answers and regression checks for shootout progression and the played draw. Newbury season totals unchanged.
 - Source: https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946 (live browser draw inspected 29 November).
+
+
+
+## 30 November 2026 — National Cup Round Three complete and score correction
+- Official ESFA draw now confirms Hull 2–0 Leeds (29 November), Merton 5–2 SE Essex (28 November), and Bolton 2–2 Stockport AET (28 November); Stockport won 1–0 on penalties.
+- Corrected Newcastle–Barnsley from the previously published 2–2 to 1–1 AET. Newcastle's 3–2 shootout win is unchanged. Prior observed score retained in the provenance correction history.
+- All eight Round Three ties decided; confirmed quarter-finalists: Canterbury, Hull, Brighton, Newcastle, Liverpool, Merton, Stockport, Newbury. Tournament journey marks Round Three completed and quarter-final draw awaited. No pairings or dates invented.
+- Shootout penalty fields follow home/away order; cards and question answers display the winner's shootout score first, including away winner Stockport. Played scorelines remain separate from penalties.
+- Newbury fixtures and season record unchanged. Source: https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946 (live official browser draw, 30 November evening).
