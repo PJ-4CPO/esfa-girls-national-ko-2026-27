@@ -55,6 +55,8 @@
     let q=clean(question);
     for(const t of data.teams) q=q.replace(new RegExp('\\b'+clean(t)+'s\\b','g'),clean(t));
     const found=data.teams.filter(t=>(' '+q+' ').includes(' '+clean(t)+' ')).sort((a,b)=>b.length-a.length);
+    // A named A/B squad must not also match its parent district as a second opponent.
+    for(let i=found.length-1;i>=0;i--) if(found.some((other,j)=>j!==i&&other.length>found[i].length&&(' '+clean(other)+' ').includes(' '+clean(found[i])+' '))) found.splice(i,1);
     for(const [alias,team] of [['high wycombe','Wycombe'],['reigate','Reigate & Banstead'],['oxford city','Oxford']]) if((' '+q+' ').includes(' '+alias+' ')&&!found.includes(team)) found.push(team);
     const team=found[0]||previous.team||'Newbury';
     const competition=/all competitions|overall|whole season/.test(q)?null:comp(question)||previous.competition||null;

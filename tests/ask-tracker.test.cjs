@@ -122,3 +122,9 @@ test('Wales and West scorelines reconcile published group goals and outcomes',()
   assert.deepEqual([scores.length,scores.filter(s=>s[0]>s[1]).length,scores.filter(s=>s[0]===s[1]).length,scores.filter(s=>s[0]<s[1]).length,scores.reduce((n,s)=>n+s[0],0),scores.reduce((n,s)=>n+s[1],0)],[t.played,t.won,t.drawn,t.lost,t.goals_for,t.goals_against],t.name);
  }
 });
+
+test('A and B squads do not match their parent district as an opponent',()=>{
+ assert.equal(ask('Swansea A League Cup results').items.length,4);
+ assert.equal(ask('Gloucester A League Cup results').items.length,3);
+ assert.equal(ask('Swansea National Cup results').items.length,2);
+});
