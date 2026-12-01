@@ -38,7 +38,7 @@
       "head-to-head"
     ],
     "live_results_url": "https://leaguehub365.com/c/c3pdPtMzAGeXKzuHSUaH",
-    "results_as_of": "2026-10-23",
+    "results_as_of": "2026-12-01",
     "matches_played": 21,
     "completed": true
   },
@@ -312,7 +312,9 @@
     "GPSFA Southern Counties League Cup competition page",
     "Newbury District Tournament One instructions, 17 Oct 2026",
     "Kent Schools' FA U11 Girls Cup historical results 2025/26",
-    "Southern Counties Girls' League V4.1 ratings (2026/27)"
+    "Southern Counties Girls' League V4.1 ratings (2026/27)",
+    "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI",
+    "https://leaguehub365.com/c/c3pdPtMzAGeXKzuHSUaH"
   ],
   "fixtures": [
     {
@@ -679,8 +681,8 @@
     "name": "Wales & West",
     "location": "Bath",
     "date": "2026-10-17",
-    "source": "LeagueHub365 Wales & West regional Group 1–4 final tables supplied as screenshots 23 Oct 2026",
-    "fixture_scorelines_available": false,
+    "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI",
+    "fixture_scorelines_available": true,
     "original_entries_listed": 18,
     "teams_in_final_tables": 17,
     "discrepancy": "GPSFA previously listed 18 Wales & West entries; 17 appear across four final group tables; missing entry not determined",
@@ -891,6 +893,401 @@
             "points": 3
           }
         ]
+      }
+    ],
+    "checked_on": "2026-12-01",
+    "fixtures": [
+      {
+        "id": "WW-01",
+        "date": "2026-10-17",
+        "home": "East Cornwall",
+        "away": "Afan Nedd A",
+        "group": 1,
+        "pitch": 1,
+        "status": "Complete",
+        "score": {
+          "home": 3,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-02",
+        "date": "2026-10-17",
+        "home": "Caerphilly A",
+        "away": "Newport B",
+        "group": 1,
+        "pitch": 2,
+        "status": "Complete",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-03",
+        "date": "2026-10-17",
+        "home": "Newport A",
+        "away": "Stroud",
+        "group": 3,
+        "pitch": 3,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-04",
+        "date": "2026-10-17",
+        "home": "Swansea A",
+        "away": "RCT B",
+        "group": 3,
+        "pitch": 4,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-05",
+        "date": "2026-10-17",
+        "home": "Cardiff & Vale A",
+        "away": "Carmarthen",
+        "group": 4,
+        "pitch": 3,
+        "status": "Complete",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-06",
+        "date": "2026-10-17",
+        "home": "Gloucester B",
+        "away": "Caerphilly B",
+        "group": 4,
+        "pitch": 4,
+        "status": "Complete",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-07",
+        "date": "2026-10-17",
+        "home": "Cardiff & Vale B",
+        "away": "RCT A",
+        "group": 2,
+        "pitch": 1,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-08",
+        "date": "2026-10-17",
+        "home": "Swansea B",
+        "away": "Gloucester A",
+        "group": 2,
+        "pitch": 2,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-09",
+        "date": "2026-10-17",
+        "home": "Stroud",
+        "away": "Afan Nedd B",
+        "group": 3,
+        "pitch": 3,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-10",
+        "date": "2026-10-17",
+        "home": "Swansea A",
+        "away": "Newport A",
+        "group": 3,
+        "pitch": 4,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-11",
+        "date": "2026-10-17",
+        "home": "Caerphilly A",
+        "away": "Afan Nedd A",
+        "group": 1,
+        "pitch": 1,
+        "status": "Complete",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-12",
+        "date": "2026-10-17",
+        "home": "Newport B",
+        "away": "East Cornwall",
+        "group": 1,
+        "pitch": 2,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-13",
+        "date": "2026-10-17",
+        "home": "Caerphilly B",
+        "away": "Cardiff & Vale A",
+        "group": 4,
+        "pitch": 3,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-14",
+        "date": "2026-10-17",
+        "home": "Gloucester B",
+        "away": "Carmarthen",
+        "group": 4,
+        "pitch": 4,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-15",
+        "date": "2026-10-17",
+        "home": "Swansea B",
+        "away": "Cardiff & Vale B",
+        "group": 2,
+        "pitch": 1,
+        "status": "Complete",
+        "score": {
+          "home": 1,
+          "away": 4
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-16",
+        "date": "2026-10-17",
+        "home": "Gloucester A",
+        "away": "RCT A",
+        "group": 2,
+        "pitch": 2,
+        "status": "Complete",
+        "score": {
+          "home": 1,
+          "away": 1
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-17",
+        "date": "2026-10-17",
+        "home": "Afan Nedd B",
+        "away": "RCT B",
+        "group": 3,
+        "pitch": 3,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-18",
+        "date": "2026-10-17",
+        "home": "Stroud",
+        "away": "Swansea A",
+        "group": 3,
+        "pitch": 4,
+        "status": "Complete",
+        "score": {
+          "home": 1,
+          "away": 3
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-19",
+        "date": "2026-10-17",
+        "home": "Afan Nedd A",
+        "away": "Newport B",
+        "group": 1,
+        "pitch": 1,
+        "status": "Complete",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-20",
+        "date": "2026-10-17",
+        "home": "East Cornwall",
+        "away": "Caerphilly A",
+        "group": 1,
+        "pitch": 2,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-21",
+        "date": "2026-10-17",
+        "home": "Cardiff & Vale A",
+        "away": "Gloucester B",
+        "group": 4,
+        "pitch": 3,
+        "status": "Complete",
+        "score": {
+          "home": 2,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-22",
+        "date": "2026-10-17",
+        "home": "Caerphilly B",
+        "away": "Carmarthen",
+        "group": 4,
+        "pitch": 4,
+        "status": "Complete",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-23",
+        "date": "2026-10-17",
+        "home": "Cardiff & Vale B",
+        "away": "Gloucester A",
+        "group": 2,
+        "pitch": 1,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 1
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-24",
+        "date": "2026-10-17",
+        "home": "Swansea B",
+        "away": "RCT A",
+        "group": 2,
+        "pitch": 2,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 2
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-25",
+        "date": "2026-10-17",
+        "home": "Swansea A",
+        "away": "Afan Nedd B",
+        "group": 3,
+        "pitch": 3,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-26",
+        "date": "2026-10-17",
+        "home": "Newport A",
+        "away": "RCT B",
+        "group": 3,
+        "pitch": 4,
+        "status": "Complete",
+        "score": {
+          "home": 1,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-27",
+        "date": "2026-10-17",
+        "home": "Afan Nedd B",
+        "away": "Newport A",
+        "group": 3,
+        "pitch": 3,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 3
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      },
+      {
+        "id": "WW-28",
+        "date": "2026-10-17",
+        "home": "RCT B",
+        "away": "Stroud",
+        "group": 3,
+        "pitch": 4,
+        "status": "Complete",
+        "score": {
+          "home": 0,
+          "away": 0
+        },
+        "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
       }
     ]
   },

@@ -61,7 +61,7 @@ async function showDraw() {
         badge.setAttribute('aria-label', result.winner + ' advanced');
         for (const name of [home, away]) add(badge, 'span', name === result.winner ? 'A' : '—', name === result.winner ? 'advanced-team' : 'no-score');
       } else add(middle, 'strong', scored ? result.homeScore + '–' + result.awayScore : 'VS', scored ? 'score' : 'vs');
-      add(middle, 'small', scored ? 'FINAL' : advanced ? '' : 'SCHEDULED');
+      add(middle, 'small', scored ? (result.scoreDisputed ? 'SCORE UNDER REVIEW' : 'FINAL') : advanced ? '' : 'SCHEDULED');
       if (!advanced) {
         const detail = [tie.date ? dateLabel(tie.date) : '', tie.venue].filter(Boolean).join(' · ');
         if (detail) add(middle, 'small', detail, 'match-date');

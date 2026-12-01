@@ -28,10 +28,11 @@
       if (!primary && [m.home,m.away].includes('Newbury')) return;
       matches.push(m);
     }
-    for (const m of nb.entries) add({id:m.id,home:m.home,away:m.away,hs:m.home_score,as:m.away_score,status:m.status,winner:m.winner,date:m.date,expected:m.expected_date,playBy:m.play_by,event:m.event_name,competition:comp(m.competition)},true);
+    for (const m of nb.entries) add({id:m.id,home:m.home,away:m.away,hs:m.home_score,as:m.away_score,status:m.status,winner:m.winner,date:m.date,expected:m.expected_date,playBy:m.play_by,event:m.event_name,scoreDisputed:m.score_disputed,competition:comp(m.competition)},true);
     for (const r of league.results) add({home:r[0],hs:r[1],as:r[2],away:r[3],date:r[4],status:'completed',competition:'league'});
     for (const r of league.upcoming) add({home:r[0],away:r[1],date:r[2],status:clean(r[3]),competition:'league'});
     for (const r of lc.results) add({home:r.home,away:r.away,hs:r.home_score,as:r.away_score,date:lc.state.tournament_date,status:'completed',competition:'leagueCup'});
+    for (const r of lc.other_region.fixtures||[]) add({home:r.home,away:r.away,hs:r.score.home,as:r.score.away,date:r.date,status:'completed',competition:'leagueCup'});
     for (const [i,rows] of [national.fixtures,national.round2,national.round3].entries()) {
       for(const r of rows) {
         const a=i===0?{home:r[0],away:r[1],hs:r[2],as:r[3],meta:r[6]||{}}:{home:r[1],away:r[2],hs:r[3],as:r[4],meta:r[5]||{}};
@@ -39,7 +40,7 @@
       }
     }
     for (const round of cup.rounds) for(const t of round.ties) if(typeof t.home==='string'&&typeof t.away==='string') {
-      add({home:t.home,away:t.away,hs:t.result?.homeScore,as:t.result?.awayScore,winner:t.result?.winner,date:round.date,status:t.result?(t.result.type==='played'?'completed':'advanced'):'scheduled',competition:'cup',round:round.name});
+      add({home:t.home,away:t.away,hs:t.result?.homeScore,as:t.result?.awayScore,winner:t.result?.winner,scoreDisputed:t.result?.scoreDisputed,date:round.date,status:t.result?(t.result.type==='played'?'completed':'advanced'):'scheduled',competition:'cup',round:round.name});
     }
     const teams=[...new Set(matches.flatMap(m=>[m.home,m.away]).filter(t=>t&&!/TBC|winner|loser/i.test(t)))];
     return {matches,teams,league,lc,national,cup};
@@ -48,7 +49,7 @@
   function describe(m) {
     const title=m.event?`${m.home} · ${m.event}`:`${m.home} ${scored(m)?`${m.hs}–${m.as}`:'v'} ${m.away}`;
     const date=m.date?dateLabel(m.date):m.expected?`Expected ${dateLabel(m.expected)}; date TBC`:m.playBy?`Date TBC; play by ${dateLabel(m.playBy)}`:'Date TBC';
-    return `${title}${m.meta?.penalties?` · ${m.winner} won ${m.winner===m.home?m.meta.penalties.home:m.meta.penalties.away}–${m.winner===m.home?m.meta.penalties.away:m.meta.penalties.home} on penalties after extra time`:''} · ${labels[m.competition]} · ${date}${m.status==='advanced'?' · Advanced without a played score':m.status==='postponed'?' · Postponed':''}`;
+    return `${title}${m.meta?.penalties?` · ${m.winner} won ${m.winner===m.home?m.meta.penalties.home:m.meta.penalties.away}–${m.winner===m.home?m.meta.penalties.away:m.meta.penalties.home} on penalties after extra time`:''} · ${labels[m.competition]} · ${date}${m.scoreDisputed?' · Score under review':''}${m.status==='advanced'?' · Advanced without a played score':m.status==='postponed'?' · Postponed':''}`;
   }
   function answer(data,question,previous={},today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'})) {
     let q=clean(question);
@@ -107,7 +108,7 @@
     const losses=played.filter(m=>goals(m)[0]<goals(m)[1]);
     const draws=played.filter(m=>m.hs===m.as);
     const scope=`${team}${competition?' in the '+labels[competition]:''}`;
-    const partial=team==='Newbury'?'':' Match-level coverage varies by competition; these are recorded scorelines only.';
+    const partial=(team==='Newbury'?'':' Match-level coverage varies by competition; these are recorded scorelines only.')+(played.some(m=>m.scoreDisputed)?' One recorded score is under review because published sources disagree; goal totals are provisional.':'');
     if (/next|upcoming|fixture|when|playing|play next|postpon|sevens|7 a side/.test(q)&&!/result|biggest|highest|won|lost|draw/.test(q)) {
       const postponed=/postpon/.test(q);
       const overdue=matches.filter(m=>m.status==='scheduled'&&m.date&&m.date<today);

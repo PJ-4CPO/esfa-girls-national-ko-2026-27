@@ -1,0 +1,67 @@
+{
+  "updated_on": "2026-12-01",
+  "scope": "2026/27 U11 district girls; exact competition required",
+  "full_refresh_order": [
+    {
+      "order": 1,
+      "competition": "National Cup",
+      "primary": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+      "cross_check": "https://www.gpsfa.com/cups/regional-competitons/",
+      "method": "Expand every published round. Verify FT/AET, shootouts, awards and any new draw; default zeroes are not scores."
+    },
+    {
+      "order": 2,
+      "competition": "Counties League",
+      "primary": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+      "cross_check": "https://www.gpsfa.com/cups/berkshire-league/",
+      "method": "Read Fixtures, Table and Results grid. Reconcile every standings column and explicit fixture list."
+    },
+    {
+      "order": 3,
+      "competition": "Counties Cup",
+      "primary": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
+      "cross_check": "https://www.gpsfa.com/southern-counties-cup/",
+      "method": "Read scores and bracket, resolve winner links. Conflicting scorelines remain disputed pending a correction or participant confirmation."
+    },
+    {
+      "order": 4,
+      "competition": "League Cup",
+      "primary": [
+        "https://leaguehub365.com/c/c3pdPtMzAGeXKzuHSUaH",
+        "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI"
+      ],
+      "cross_check": "https://www.gpsfa.com/southern-counties-league-cup/",
+      "method": "Both regions: match-level scores and group tables. Finals allocations are separate published records; never infer from ranking alone."
+    },
+    {
+      "order": 5,
+      "competition": "Sevens Cup",
+      "primary": [
+        "https://leaguehub365.com/c/M7KaxUmaPmUtJluX8jKy",
+        "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9"
+      ],
+      "method": "Read both groups, dates, entrants and fixture list. Newbury currently West. Do not infer venue from group name."
+    },
+    {
+      "order": 6,
+      "competition": "Girls Trophy",
+      "primary": "https://leaguehub365.com/c/2WPJygKMuRRV8BVm5NpQ",
+      "cross_check": "https://www.gpsfa.com/cups/berkshire-league/",
+      "method": "Separate competition. Entry list alone is not a fixture, score, date or table."
+    },
+    {
+      "order": 7,
+      "competition": "Cross-check and discovery",
+      "sources": [
+        "https://www.gpsfa.com/information-board/",
+        "https://www.gpsfa.com/newsdesk/",
+        "https://www.gpsfa.com/gpsfa-girls-district-squad/",
+        "https://leaguehub365.com/match-centre",
+        "https://schoolssportshub.com/competitions"
+      ],
+      "method": "Then participant reports and Kent sources listed in README. Private latest Newbury notices control attendance/logistics; do not publish private scores."
+    }
+  ],
+  "conflict_policy": "Authority is specific to the competition and record; recency alone is not proof of a correction. Retain both source observations. Prefer an explicit correction or verified match-specific participant report. Keep existing disputed scores labelled while unresolved.",
+  "completion_rule": "Record source URL, observation date, outcome and limitations. No blanket 'no updates across all sources' when a required live page was unreadable. Public update only on user authorization."
+}

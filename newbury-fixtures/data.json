@@ -1,7 +1,7 @@
 {
   "state": {
     "title": "Newbury District U11 Girls — Fixtures & Results 2026/27",
-    "as_of": "2026-11-28",
+    "as_of": "2026-12-01",
     "scope": "Only Newbury's district representative girls' matches in the tracked competitions. Dates and scores reflect existing source records; future fixtures may move.",
     "quality": "Verified results are separated from scheduled, tentative, postponed and projected items."
   },
@@ -15,7 +15,8 @@
       "home_score": 6,
       "away_score": 0,
       "status": "completed",
-      "note": "Date from district fixture schedule"
+      "note": "Date from district fixture schedule",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-02",
@@ -26,7 +27,8 @@
       "home_score": 4,
       "away_score": 1,
       "status": "completed",
-      "note": "Dedicated GPSFA girls’ results grid and standings"
+      "note": "Dedicated GPSFA girls’ results grid and standings",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-03",
@@ -49,7 +51,8 @@
       "home_score": null,
       "away_score": null,
       "status": "postponed",
-      "note": "Original scheduled date; rearranged date not confirmed"
+      "note": "Original scheduled date; rearranged date not confirmed",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-05",
@@ -60,7 +63,8 @@
       "home_score": 1,
       "away_score": 5,
       "status": "completed",
-      "note": "Official GPSFA league result"
+      "note": "Official GPSFA league result",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-06",
@@ -157,7 +161,8 @@
       "home_score": 4,
       "away_score": 5,
       "status": "completed",
-      "note": "GPSFA girls’ results grid · district fixture schedule"
+      "note": "GPSFA girls’ results grid · district fixture schedule",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-14",
@@ -168,7 +173,8 @@
       "home_score": 1,
       "away_score": 0,
       "status": "completed",
-      "note": "Published GPSFA Girls’ Southern Counties Cup result"
+      "note": "Score under review: published sources disagree",
+      "score_disputed": true
     },
     {
       "id": "NB-15",
@@ -179,7 +185,8 @@
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
-      "note": "District fixture workbook date"
+      "note": "District fixture workbook date",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-16",
@@ -190,7 +197,8 @@
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
-      "note": "District fixture workbook date"
+      "note": "District fixture workbook date",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-17",
@@ -201,7 +209,8 @@
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
-      "note": "District fixture workbook date"
+      "note": "District fixture workbook date",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-18",
@@ -212,7 +221,8 @@
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
-      "note": "District fixture workbook date"
+      "note": "District fixture workbook date",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-19",
@@ -223,7 +233,8 @@
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
-      "note": "District fixture workbook date"
+      "note": "District fixture workbook date",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-20",
@@ -234,7 +245,8 @@
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
-      "note": "District fixture workbook date"
+      "note": "District fixture workbook date",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-21",
@@ -245,7 +257,8 @@
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
-      "note": "District fixture workbook date"
+      "note": "District fixture workbook date",
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
     },
     {
       "id": "NB-22",
@@ -256,7 +269,7 @@
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
-      "note": "Girls’ Champions Trophy at Woking · official allocation · match times TBC"
+      "note": "Girls’ Champions Trophy at Woking · published finals allocation"
     },
     {
       "id": "NB-23",
@@ -275,13 +288,13 @@
       "id": "NB-24",
       "date": "2026-12-12",
       "competition": "Southern Counties 7-a-side Cup",
-      "home": "Newbury",
-      "away": "Opponents TBC",
+      "home": "Gloucester B",
+      "away": "Newbury",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
-      "event_name": "Tournament One",
-      "note": "Venue and opponents to be confirmed"
+      "note": "Sevens West group · venue TBC",
+      "source": "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9"
     },
     {
       "id": "NB-25",
@@ -305,6 +318,42 @@
       "away_score": null,
       "status": "scheduled",
       "note": "Quarter-final · published GPSFA Girls’ Southern Counties Cup draw"
+    },
+    {
+      "id": "NB-27",
+      "date": "2026-12-12",
+      "competition": "Southern Counties 7-a-side Cup",
+      "home": "Oxford",
+      "away": "Newbury",
+      "home_score": null,
+      "away_score": null,
+      "status": "scheduled",
+      "note": "Sevens West group · venue TBC",
+      "source": "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9"
+    },
+    {
+      "id": "NB-28",
+      "date": "2026-12-12",
+      "competition": "Southern Counties 7-a-side Cup",
+      "home": "Gloucester A",
+      "away": "Newbury",
+      "home_score": null,
+      "away_score": null,
+      "status": "scheduled",
+      "note": "Sevens West group · venue TBC",
+      "source": "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9"
+    },
+    {
+      "id": "NB-29",
+      "date": "2026-12-12",
+      "competition": "Southern Counties 7-a-side Cup",
+      "home": "Newbury",
+      "away": "Stroud",
+      "home_score": null,
+      "away_score": null,
+      "status": "scheduled",
+      "note": "Sevens West group · venue TBC",
+      "source": "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9"
     }
   ]
 }

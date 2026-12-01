@@ -1,9 +1,9 @@
 {
   "state": {
     "competition": "Southern Counties Girls' League 2026/27",
-    "as_of": "2026-11-21",
+    "as_of": "2026-12-01",
     "teams": 7,
-    "total_matches": null,
+    "total_matches": 42,
     "model": {
       "version": "V4.3",
       "status": "Archived",
@@ -19,7 +19,8 @@
       "sensitivity": "Second seed differs by less than one percentage point per team.",
       "publication_status": "Historical 15 November forecast; not recalculated or displayed."
     },
-    "recorded_results": 10
+    "recorded_results": 12,
+    "total_matches_basis": "12 published results plus 30 explicitly listed unplayed/postponed fixtures on LeagueHub365, checked 1 December 2026; no generated fixtures."
   },
   "standings": [
     [
@@ -31,6 +32,26 @@
       17,
       9,
       10
+    ],
+    [
+      "Dacorum",
+      5,
+      2,
+      1,
+      2,
+      11,
+      14,
+      10
+    ],
+    [
+      "St Albans",
+      4,
+      2,
+      1,
+      1,
+      17,
+      10,
+      9
     ],
     [
       "Reigate & Banstead",
@@ -53,34 +74,14 @@
       7
     ],
     [
-      "Dacorum",
-      4,
-      1,
-      1,
-      2,
-      6,
-      10,
-      7
-    ],
-    [
-      "St Albans",
-      2,
-      1,
-      1,
-      0,
-      6,
-      5,
-      5
-    ],
-    [
       "Wycombe",
-      2,
+      3,
       0,
       0,
-      2,
+      3,
       0,
-      15,
-      2
+      22,
+      3
     ],
     [
       "Woking",
@@ -162,7 +163,21 @@
       2,
       0,
       "Dacorum",
-      null
+      "2026-11-21"
+    ],
+    [
+      "St Albans",
+      7,
+      0,
+      "Wycombe",
+      "2026-11-28"
+    ],
+    [
+      "St Albans",
+      4,
+      5,
+      "Dacorum",
+      "2026-11-28"
     ]
   ],
   "probabilities": [
@@ -235,15 +250,45 @@
   "model_note": "Nine girls’ grid results, including Woking 4–5 Newbury and Gloucester 9–0 Wycombe. Simulated leaders share credit when level on points.",
   "upcoming": [
     [
+      "Gloucester",
+      "Reigate & Banstead",
+      null,
+      "Scheduled",
+      "Date TBC"
+    ],
+    [
       "Newbury",
       "Woking",
       null,
-      "Postponed",
-      "Original date: 3 Oct 2026"
+      "Postponed"
+    ],
+    [
+      "St Albans",
+      "Woking",
+      null,
+      "Postponed"
+    ],
+    [
+      "Wycombe",
+      "St Albans",
+      null,
+      "Postponed"
     ],
     [
       "Gloucester",
       "Newbury",
+      "2026-12-05",
+      "Scheduled"
+    ],
+    [
+      "Reigate & Banstead",
+      "St Albans",
+      "2026-12-05",
+      "Scheduled"
+    ],
+    [
+      "Woking",
+      "Dacorum",
       "2026-12-05",
       "Scheduled"
     ],
@@ -255,14 +300,20 @@
     ],
     [
       "Wycombe",
-      "Gloucester",
+      "Reigate & Banstead",
+      "2026-12-19",
+      "Scheduled"
+    ],
+    [
+      "Dacorum",
+      "St Albans",
       "2027-01-09",
       "Scheduled"
     ],
     [
-      "St Albans",
-      "Newbury",
-      "2027-01-16",
+      "Wycombe",
+      "Gloucester",
+      "2027-01-09",
       "Scheduled"
     ],
     [
@@ -272,9 +323,39 @@
       "Scheduled"
     ],
     [
+      "Reigate & Banstead",
+      "Wycombe",
+      "2027-01-16",
+      "Scheduled"
+    ],
+    [
+      "St Albans",
+      "Newbury",
+      "2027-01-16",
+      "Scheduled"
+    ],
+    [
       "Newbury",
       "Reigate & Banstead",
       "2027-01-23",
+      "Scheduled"
+    ],
+    [
+      "Woking",
+      "St Albans",
+      "2027-01-23",
+      "Scheduled"
+    ],
+    [
+      "Wycombe",
+      "Woking",
+      "2027-01-30",
+      "Scheduled"
+    ],
+    [
+      "Reigate & Banstead",
+      "Woking",
+      "2027-02-06",
       "Scheduled"
     ],
     [
@@ -296,9 +377,27 @@
       "Scheduled"
     ],
     [
+      "Dacorum",
+      "Reigate & Banstead",
+      "2027-02-27",
+      "Scheduled"
+    ],
+    [
       "Newbury",
       "Gloucester",
       "2027-02-27",
+      "Scheduled"
+    ],
+    [
+      "Woking",
+      "Wycombe",
+      "2027-02-27",
+      "Scheduled"
+    ],
+    [
+      "Dacorum",
+      "Woking",
+      "2027-03-13",
       "Scheduled"
     ],
     [
@@ -308,10 +407,34 @@
       "Scheduled"
     ],
     [
+      "Woking",
+      "Reigate & Banstead",
+      "2027-03-20",
+      "Scheduled"
+    ],
+    [
       "Wycombe",
       "Newbury",
       "2027-03-20",
       "Scheduled"
+    ],
+    [
+      "Dacorum",
+      "Wycombe",
+      "2027-04-17",
+      "Scheduled"
+    ],
+    [
+      "Wycombe",
+      "Dacorum",
+      "2027-04-17",
+      "Scheduled"
     ]
-  ]
+  ],
+  "source": {
+    "url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+    "name": "Southern Counties live competition on LeagueHub365",
+    "checked_on": "2026-12-01",
+    "cross_check_url": "https://www.gpsfa.com/cups/berkshire-league/"
+  }
 }

@@ -134,14 +134,42 @@
       "away": "Dacorum",
       "home_score": 2,
       "away_score": 0,
-      "match_date": null,
-      "date_confidence": "not_published",
+      "match_date": "2026-11-21",
+      "date_confidence": "live_fixture_list",
       "source_url": "https://www.gpsfa.com/cups/berkshire-league/",
       "independently_rechecked_on": "2026-11-21",
-      "verification_status": "girls_grid_and_standings_reconcile"
+      "verification_status": "girls_grid_and_standings_reconcile",
+      "date_source_url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK"
+    },
+    {
+      "home": "St Albans",
+      "away": "Wycombe",
+      "home_score": 7,
+      "away_score": 0,
+      "match_date": "2026-11-28",
+      "source_type": "live_competition_match_centre",
+      "source_url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+      "independently_rechecked_on": "2026-12-01",
+      "verification_status": "live_fixtures_and_standings_reconcile"
+    },
+    {
+      "home": "St Albans",
+      "away": "Dacorum",
+      "home_score": 4,
+      "away_score": 5,
+      "match_date": "2026-11-28",
+      "source_type": "live_competition_match_centre",
+      "source_url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+      "independently_rechecked_on": "2026-12-01",
+      "verification_status": "live_fixtures_and_standings_reconcile"
     }
   ],
   "candidate_sources": [
+    {
+      "name": "Southern Counties Girls League on LeagueHub365",
+      "url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+      "type": "live_competition"
+    },
     {
       "name": "GPSFA",
       "url": "https://www.gpsfa.com/cups/regional-competitons/",
@@ -255,17 +283,15 @@
   ],
   "unverified_private_results": "Excluded deliberately; never put privately reported scores in this repository.",
   "source_audit": {
-    "checked_on": "2026-11-21",
-    "organiser_url": "https://www.gpsfa.com/cups/berkshire-league/",
-    "organiser_status": "Ten published girls’ grid scores reconcile with all seven standings rows. This is a recorded-results count, not an assertion of all games played.",
-    "verified_independent_scores": 10,
-    "new_scores_found": 1,
-    "total_season_matches": "Unverified; previous 42-match assumption removed from presentation.",
-    "fixture_sources": [
-      "Existing Newbury district schedule",
-      "https://www.gpsfa.com/gpsfa-girls-district-squad/"
-    ],
-    "fixture_scope": "Dated league fixtures only, plus the explicitly postponed Newbury v Woking. No all-pairings generation."
+    "checked_on": "2026-12-01",
+    "primary_url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+    "cross_check_url": "https://www.gpsfa.com/cups/berkshire-league/",
+    "verified_independent_scores": 12,
+    "new_scores_found": 2,
+    "organiser_status": "Live LeagueHub365 table matches supplied screenshot, all seven rows reconcile to 12 explicit results. Gloucester lags by two results.",
+    "total_season_matches": 42,
+    "total_basis": "12 results plus 30 explicit unplayed fixtures. No generated pairings.",
+    "fixture_scope": "Full published fixture list, including postponed and undated games."
   },
   "model_audit": {
     "as_of": "2026-11-15",

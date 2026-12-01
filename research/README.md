@@ -1,6 +1,20 @@
 # Results verification and girls' team-form research protocol
 
-Updated 14 November 2026. Internal research workflow for the public 2026/27 U11 girls' competition tracker. Technical forecast notes live in their individual methodology documents.
+Updated 1 December 2026. Internal research workflow for the public 2026/27 U11 girls' competition tracker. Technical forecast notes live in their individual methodology documents.
+
+## Current source order — 1 December 2026
+
+This section supersedes older descriptions of GPSFA as the first source for Southern Counties results. Read [the machine-readable register](source-register.json) and [latest audit](source-audit-2026-12-01.json).
+
+1. National Cup: [ESFA draw 946](https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946), including every round, scores, shootouts, progression and new draw.
+2. Counties League: [live LeagueHub365 league](https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK), Fixtures, Table and Results grid.
+3. Counties Cup: [live LeagueHub365 cup](https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o), scores and bracket.
+4. League Cup: [Central & East](https://leaguehub365.com/c/c3pdPtMzAGeXKzuHSUaH) AND [Wales & West](https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI), scores and tables; GPSFA for its explicit finals allocations.
+5. Sevens: [East](https://leaguehub365.com/c/M7KaxUmaPmUtJluX8jKy) AND [West](https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9). Newbury are listed in West on 1 December; this supersedes the private workbook's earlier East description.
+6. [Girls Trophy](https://leaguehub365.com/c/2WPJygKMuRRV8BVm5NpQ) separately; do not merge with league, Sevens or League Cup.
+7. Cross-check relevant GPSFA competition pages, bulletin and girls fixture list, then official participant reports and other sources below. Use [LeagueHub365 discovery](https://leaguehub365.com/match-centre) to find newly published or missing competitions.
+
+For every full update, record checked date, exact page and whether it was verified live, unchanged, conflicting, unreadable or out of scope. A loading shell or search snippet is insufficient. Authority depends on competition and record: a newer conflicting score is not automatically a corrected score. Preserve both published observations and seek an explicit correction or match-specific participant confirmation. A blocked/unreadable source is a coverage gap, not a no-update result. Report changes against the current tracker, distinguishing newly discovered older scores from newly played matches. Update competition results, standings, dated fixtures, Newbury fixtures, progress summaries and Q&A consistently, without exposing kickoff times or archived forecasts. User screenshots can verify the displayed table but do not establish its publisher until traced.
 
 ## Sources and publication policy
 
@@ -108,3 +122,11 @@ Schedule-only coverage in Newbury Fixtures: 12 December 2026 and 17 April 2027. 
 - All eight Round Three ties decided; confirmed quarter-finalists: Canterbury, Hull, Brighton, Newcastle, Liverpool, Merton, Stockport, Newbury. Tournament journey marks Round Three completed and quarter-final draw awaited. No pairings or dates invented.
 - Shootout penalty fields follow home/away order; cards and question answers display the winner's shootout score first, including away winner Stockport. Played scorelines remain separate from penalties.
 - Newbury fixtures and season record unchanged. Source: https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946 (live official browser draw, 30 November evening).
+
+## 1 December 2026 — primary-source audit and league refresh
+
+- Added St Albans 7–0 Wycombe and St Albans 4–5 Dacorum (28 November) from the live league. All seven table rows now reconcile to 12 results. Recorded all 30 explicitly listed remaining/postponed/undated fixtures.
+- National Cup matches remain current; no QF draw. Counties Cup score conflicts retained rather than silently overwritten.
+- League Cup Wales & West: captured all 28 published October match scores; existing four group tables reconcile.
+- Sevens West: replaced the December event placeholder with four Newbury fixtures on 12 December. April Finals/Plate entry retained; venue unconfirmed. No new tab created.
+- Added AGENTS.md, source-register.json and a dated source audit so future score-update requests follow the same source order and disclose coverage gaps.

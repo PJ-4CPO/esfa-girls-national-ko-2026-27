@@ -197,3 +197,14 @@ Replace the separate compact two-column cup draw panels and cup-tie rows with th
 - All eight Round Three ties decided; confirmed quarter-finalists: Canterbury, Hull, Brighton, Newcastle, Liverpool, Merton, Stockport, Newbury. Tournament journey marks Round Three completed and quarter-final draw awaited. No pairings or dates invented.
 - Shootout penalty fields follow home/away order; cards and question answers display the winner's shootout score first, including away winner Stockport. Played scorelines remain separate from penalties.
 - Newbury fixtures and season record unchanged. Source: https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946 (live official browser draw, 30 November evening).
+
+
+## 1 December 2026 — source hierarchy and current data
+
+Read AGENTS.md and research/source-register.json before any refresh; research/source-audit-2026-12-01.json records source observations and unresolved conflicts. Exact live LeagueHub365 competition pages are now first checks for Counties League/Cup, both League Cup regions, both Sevens regions and Girls Trophy; ESFA remains primary National Cup. GPSFA is a cross-check, not proof nothing newer exists. No automations.
+
+League now 12 results: St Albans 7–0 Wycombe and St Albans 4–5 Dacorum, both 28 Nov. Current order Newbury, Dacorum, St Albans, Reigate, Gloucester, Wycombe, Woking. All table columns reconcile. Full published schedule is 42 entries (12 results +30 unplayed), replacing the earlier unsupported 42 assumption with explicit fixture evidence.
+
+Newbury Sevens on 12 Dec is West, with Gloucester B, Oxford, Gloucester A and Stroud. No public venue verified. Four fixtures replace December event placeholder; April Finals/Plate remains unresolved. 29 Newbury feed entries; 13 played, record still 8W 1D 4L plus Barnet award, before resolving Cup score discrepancy.
+
+Counties Cup Newbury–Oxford and St Albans–Merton: live LeagueHub365 says 2–0 each; GPSFA says 1–0 each. Existing 1–0 values retained with under-review label, both sources recorded. User clarification pending; do not treat as resolved. League Cup live table GA/GF discrepancies with GPSFA also preserved. West region now includes 28 original October scores and original reconciled group tables.

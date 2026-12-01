@@ -1,8 +1,8 @@
 {
   "competition": "Southern Counties Girls’ Cup",
   "season": "2026/27",
-  "checkedOn": "2026-11-26",
-  "source": "https://www.gpsfa.com/southern-counties-cup/",
+  "checkedOn": "2026-12-01",
+  "source": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
   "rounds": [
     {
       "name": "Round One",
@@ -17,7 +17,17 @@
             "awayScore": 0,
             "winner": "Newbury",
             "type": "played",
-            "note": "Final"
+            "note": "Final",
+            "scoreDisputed": true,
+            "source": "https://www.gpsfa.com/southern-counties-cup/",
+            "published_alternatives": [
+              {
+                "source": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
+                "homeScore": 2,
+                "awayScore": 0,
+                "checkedOn": "2026-12-01"
+              }
+            ]
           }
         },
         {
@@ -41,7 +51,17 @@
             "awayScore": 0,
             "winner": "St Albans",
             "type": "played",
-            "note": "Final"
+            "note": "Final",
+            "scoreDisputed": true,
+            "source": "https://www.gpsfa.com/southern-counties-cup/",
+            "published_alternatives": [
+              {
+                "source": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
+                "homeScore": 2,
+                "awayScore": 0,
+                "checkedOn": "2026-12-01"
+              }
+            ]
           }
         }
       ]
@@ -113,5 +133,6 @@
         }
       ]
     }
-  ]
+  ],
+  "cross_check_source": "https://www.gpsfa.com/southern-counties-cup/"
 }

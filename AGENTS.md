@@ -1,0 +1,7 @@
+# Newbury District U11 Girls tracker
+
+Before any score-update request, read research/README.md and research/source-register.json from the current branch. They define the competition-specific source order and required full-refresh checks. Read research/source-audit-2026-12-01.json for unresolved conflicts and the latest verified baseline.
+
+A general “score updates” request covers all tracked competitions, including both League Cup regions and both Sevens groups. National Cup: inspect the actual ESFA draw. Southern Counties: inspect the exact live LeagueHub365 competition, not just Gloucester or a different cup page. Follow the register links, and rediscover current public competitions through the Match Centre if a competition is missing. A loading shell or empty search extract is not a completed check. Record failures explicitly.
+
+Compare against current GitHub data. Reconcile standings, match-level scores, progression and dates. Do not silently resolve conflicting published scores or infer a score from a table. Use a supplied screenshot as evidence of the displayed table, not evidence of its publisher or match score until traced. Distinguish newly played results, newly discovered older results, corrections, and fixture changes in reports. Keep research/provenance and Newbury/competition feeds synchronized. No kickoff times, forecasts, or source/status panels in the public UI. No scheduled tasks unless explicitly requested.

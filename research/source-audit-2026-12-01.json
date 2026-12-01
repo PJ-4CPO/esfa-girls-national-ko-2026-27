@@ -1,0 +1,74 @@
+{
+  "checked_on": "2026-12-01",
+  "source_register": "research/source-register.json",
+  "observations": [
+    {
+      "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+      "status": "verified_live_draw",
+      "result": "All 30 published played results in rounds 1–3 match tracker; no QF draw."
+    },
+    {
+      "source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+      "status": "verified_live_fixtures_and_table",
+      "result": "Two missing 28 Nov scores added. 12 results; 30 explicit unplayed fixtures; seven standings rows reconcile."
+    },
+    {
+      "source": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
+      "status": "verified_with_conflicts",
+      "result": "LeagueHub365 Newbury–Oxford 2–0 and St Albans–Merton 2–0 conflict with GPSFA 1–0 for both. Winners agree. Existing scores retained and labelled under review."
+    },
+    {
+      "source": "https://leaguehub365.com/c/c3pdPtMzAGeXKzuHSUaH",
+      "status": "verified_live",
+      "result": "21 scores unchanged; table Newbury GA6 versus GPSFA GA7, Hackney GF2 versus GPSFA GF3; retain live match-centre records. Some published table goals do not reconcile to listed 5–2 Newbury–Merton; preserve publisher table rather than invent correction."
+    },
+    {
+      "source": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI",
+      "status": "verified_live",
+      "result": "17-team four-group tables unchanged; 28 historical 17 Oct scorelines newly captured and reconcile to group tables."
+    },
+    {
+      "source": "https://leaguehub365.com/c/M7KaxUmaPmUtJluX8jKy",
+      "status": "verified_live",
+      "result": "Five entrants, 10 fixtures dated 12 Dec; no scores. Newbury absent."
+    },
+    {
+      "source": "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9",
+      "status": "verified_live",
+      "result": "Five entrants, 10 fixtures dated 12 Dec; Newbury plays Gloucester B, Oxford, Gloucester A and Stroud; venue not displayed."
+    },
+    {
+      "source": "https://leaguehub365.com/c/2WPJygKMuRRV8BVm5NpQ",
+      "status": "verified_live",
+      "result": "Eight entrants, no fixture/date/score listing. Do not create match entries."
+    },
+    {
+      "source": "GPSFA competition grids, bulletin, newsdesk and girls fixtures",
+      "status": "checked_web_pages",
+      "result": "Secondary coverage; league and National Cup lag live match centres. Cup conflicts preserved."
+    },
+    {
+      "source": "Kent competition and participant pages; Surrey SchoolsSportsHub; Wolverhampton",
+      "status": "checked_web_pages",
+      "result": "No further score change verified in tracked Newbury competitions. Wolverhampton Nov27 four-game report is a separate Midlands competition."
+    },
+    {
+      "source": "Woking participant website; Brighton Pitchero; St Albans X; Reigate coach LinkedIn",
+      "status": "incomplete_access",
+      "result": "Not fully readable in this sweep; do not claim these returned no updates."
+    }
+  ],
+  "conflicts": [
+    {
+      "competition": "Counties Cup",
+      "matches": [
+        "Newbury v Oxford",
+        "St Albans v Merton"
+      ],
+      "gpsfa": "1–0 for each",
+      "leaguehub365": "2–0 for each",
+      "resolution": "Unresolved; preserve both observations; retain existing score with match-specific under-review label."
+    }
+  ],
+  "coverage_note": "Exact primary competition pages inspected in live browser when web extraction omitted dynamic data. No scheduled monitoring configured."
+}
