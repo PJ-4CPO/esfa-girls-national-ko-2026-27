@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const engine=require('../ask-tracker-engine.js');
-const feeds=['newbury-fixtures/data.json','data.json','southern-counties-league/data.json','southern-counties-league-cup/data.json','southern-counties-cup/data.json'].map(p=>JSON.parse(fs.readFileSync(path.join(__dirname,'..',p))));
+const feeds=['newbury-fixtures/data.json','data.json','southern-counties-league/data.json','southern-counties-league-cup/data.json','southern-counties-cup/data.json','sevens-cup/data.json'].map(p=>JSON.parse(fs.readFileSync(path.join(__dirname,'..',p))));
 const data=engine.build(feeds);
 const ask=(q,c={})=>engine.answer(data,q,c,'2026-11-28');
 test('Newbury season totals count overlapping feeds once and separate Barnet award',()=>{
@@ -141,4 +141,22 @@ test('quarter-final fixtures keep deadlines separate from confirmed dates',()=>{
  assert.match(draw.items[0],/Merton v Newbury.*Match date TBC/);
  assert.match(draw.items[2],/Canterbury v Brighton.*9 Jan 2027/);
  assert.equal(data.matches.filter(m=>m.competition==='national'&&m.round===4).length,3);
+});
+
+test('both Sevens draws contain exactly ten distinct pairings and four fixtures per team',()=>{
+ const s=feeds[5];assert.equal(s.groups.length,2);
+ for(const g of s.groups){
+  assert.equal(g.fixtures.length,10);assert.equal(g.standings.length,5);
+  assert.equal(new Set(g.fixtures.map(f=>[f.home,f.away].sort().join('|'))).size,10);
+  for(const t of g.standings)assert.equal(g.fixtures.filter(f=>[f.home,f.away].includes(t.name)).length,4);
+  assert.ok(g.fixtures.every(f=>f.date==='2026-12-12'&&f.home_score===null&&f.away_score===null&&f.status==='scheduled'));
+  assert.ok(g.standings.every(t=>t.played===0&&t.points===0));
+ }
+ assert.equal(data.matches.filter(m=>m.competition==='sevens'&&m.date==='2026-12-12').length,20);
+ assert.equal(data.matches.filter(m=>m.competition==='sevens'&&m.date==='2026-12-12'&&[m.home,m.away].includes('Newbury')).length,4);
+ const east=ask('Sevens East group table');assert.equal(east.path,'sevens-cup/');assert.match(east.items.join(' '),/Woking A.*Woking B/);
+ const west=ask('Newbury Sevens group');assert.match(west.text,/unranked/);assert.match(west.items.join(' '),/Gloucester A.*Gloucester B.*Newbury.*Oxford.*Stroud/);
+ assert.equal(ask('Newbury Sevens fixtures').path,'sevens-cup/');
+ assert.match(ask('Sevens finals').text,/17 Apr 2027.*not confirmed/);
+ assert.match(ask('Newbury wins').text,/8 wins, 1 draw and 4 losses from 13/);
 });

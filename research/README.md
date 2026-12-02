@@ -137,3 +137,10 @@ Schedule-only coverage in Newbury Fixtures: 12 December 2026 and 17 April 2027. 
 ESFA live Round Four: Merton v Newbury; Stockport v Liverpool; Canterbury v Brighton; Hull v Newcastle. All play by 9 January 2027. Only Canterbury v Brighton has a confirmed fixture date (9 January) and published venue (Seaview Holiday Park). Other match dates/venues TBC. Default 0–0 values are not results.
 
 Added round4, quarterFinals.playBy, Newbury fixture NB-30 (date null, play_by 2027-01-09), current round display and completed Round Three archive. Tournament journey and Q&A reflect published pairings and distinguish deadlines from fixture dates. No semi-final pairings inferred. No changes to prior played results, season statistics, Sevens, or unresolved Counties Cup scores.
+
+
+## 2 December 2026 — dedicated Sevens Cup tracker
+
+Created /sevens-cup/ with /sevens-cup/data.json and sevens.js/css. Both live LeagueHub365 regional fixture and zero-table pages rechecked: West and East each have five entrants and ten fixtures on 12 December. West opens by default, includes Newbury, Gloucester A/B, Oxford and Stroud. East: Merton, Reigate, St Albans, Woking A/B. No scorelines yet. Tables show an unranked dash until matches are played; no points or qualification rules inferred. Existing 17 April Finals/Plate date retained from Newbury schedule; allocation/venue/opponents unconfirmed. No kickoff times displayed or stored in the new feed.
+
+Added Sevens Cup navigation on all six pages, preserving two-column mobile navigation. Shared outcome cards and current/complete journey styling reused. Q&A now reads six feeds, answers Sevens group/table/stage questions and routes to the Sevens page. Newbury entries remain authoritative for its four matches so totals and schedules are not duplicated. Source register points to the new data file. This supersedes earlier schedule-only / no-separate-tab notes. Update both the Sevens feed and Newbury chronological feed together when Newbury results or fixture dates change; use published tables, not assumed points/tiebreaks. Check both regional live sources during every full update.

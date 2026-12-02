@@ -1,0 +1,335 @@
+{
+  "competition": "Southern Counties 7-a-side Cup",
+  "season": "2026/27",
+  "checked_on": "2026-12-02",
+  "regional_date": "2026-12-12",
+  "finals": {
+    "date": "2027-04-17",
+    "allocation": null,
+    "venue": null,
+    "fixtures": [],
+    "date_basis": "Existing Newbury district schedule; see research/sevens-cup-schedule.md"
+  },
+  "points_system": null,
+  "tie_break_order": null,
+  "groups": [
+    {
+      "id": "west",
+      "name": "West",
+      "source": "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9",
+      "standings": [
+        {
+          "name": "Gloucester A",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 0,
+          "goals_against": 0,
+          "points": 0
+        },
+        {
+          "name": "Gloucester B",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 0,
+          "goals_against": 0,
+          "points": 0
+        },
+        {
+          "name": "Newbury",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 0,
+          "goals_against": 0,
+          "points": 0
+        },
+        {
+          "name": "Oxford",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 0,
+          "goals_against": 0,
+          "points": 0
+        },
+        {
+          "name": "Stroud",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 0,
+          "goals_against": 0,
+          "points": 0
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "WEST-01",
+          "date": "2026-12-12",
+          "home": "Gloucester A",
+          "away": "Stroud",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "WEST-02",
+          "date": "2026-12-12",
+          "home": "Gloucester B",
+          "away": "Newbury",
+          "pitch": 2,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "WEST-03",
+          "date": "2026-12-12",
+          "home": "Stroud",
+          "away": "Oxford",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "WEST-04",
+          "date": "2026-12-12",
+          "home": "Gloucester B",
+          "away": "Gloucester A",
+          "pitch": 2,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "WEST-05",
+          "date": "2026-12-12",
+          "home": "Oxford",
+          "away": "Newbury",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "WEST-06",
+          "date": "2026-12-12",
+          "home": "Stroud",
+          "away": "Gloucester B",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "WEST-07",
+          "date": "2026-12-12",
+          "home": "Gloucester A",
+          "away": "Newbury",
+          "pitch": 2,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "WEST-08",
+          "date": "2026-12-12",
+          "home": "Gloucester B",
+          "away": "Oxford",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "WEST-09",
+          "date": "2026-12-12",
+          "home": "Newbury",
+          "away": "Stroud",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "WEST-10",
+          "date": "2026-12-12",
+          "home": "Oxford",
+          "away": "Gloucester A",
+          "pitch": 2,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        }
+      ]
+    },
+    {
+      "id": "east",
+      "name": "East",
+      "source": "https://leaguehub365.com/c/M7KaxUmaPmUtJluX8jKy",
+      "standings": [
+        {
+          "name": "Merton",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 0,
+          "goals_against": 0,
+          "points": 0
+        },
+        {
+          "name": "Reigate & Banstead",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 0,
+          "goals_against": 0,
+          "points": 0
+        },
+        {
+          "name": "St Albans",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 0,
+          "goals_against": 0,
+          "points": 0
+        },
+        {
+          "name": "Woking A",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 0,
+          "goals_against": 0,
+          "points": 0
+        },
+        {
+          "name": "Woking B",
+          "played": 0,
+          "won": 0,
+          "drawn": 0,
+          "lost": 0,
+          "goals_for": 0,
+          "goals_against": 0,
+          "points": 0
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "EAST-01",
+          "date": "2026-12-12",
+          "home": "Woking A",
+          "away": "St Albans",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "EAST-02",
+          "date": "2026-12-12",
+          "home": "Woking B",
+          "away": "Reigate & Banstead",
+          "pitch": 2,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "EAST-03",
+          "date": "2026-12-12",
+          "home": "St Albans",
+          "away": "Merton",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "EAST-04",
+          "date": "2026-12-12",
+          "home": "Woking B",
+          "away": "Woking A",
+          "pitch": 2,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "EAST-05",
+          "date": "2026-12-12",
+          "home": "Merton",
+          "away": "Reigate & Banstead",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "EAST-06",
+          "date": "2026-12-12",
+          "home": "St Albans",
+          "away": "Woking B",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "EAST-07",
+          "date": "2026-12-12",
+          "home": "Woking A",
+          "away": "Reigate & Banstead",
+          "pitch": 2,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "EAST-08",
+          "date": "2026-12-12",
+          "home": "Woking B",
+          "away": "Merton",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "EAST-09",
+          "date": "2026-12-12",
+          "home": "Reigate & Banstead",
+          "away": "St Albans",
+          "pitch": 1,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        },
+        {
+          "id": "EAST-10",
+          "date": "2026-12-12",
+          "home": "Merton",
+          "away": "Woking A",
+          "pitch": 2,
+          "status": "scheduled",
+          "home_score": null,
+          "away_score": null
+        }
+      ]
+    }
+  ]
+}

@@ -18,7 +18,7 @@
   dialog.append(header,intro,suggestions,log,form,status,footer);document.body.append(button,dialog);
   let dataPromise,context={};
   function load() {
-    if(!dataPromise) dataPromise=Promise.all(['newbury-fixtures/data.json','data.json','southern-counties-league/data.json','southern-counties-league-cup/data.json','southern-counties-cup/data.json'].map(async path=>{
+    if(!dataPromise) dataPromise=Promise.all(['newbury-fixtures/data.json','data.json','southern-counties-league/data.json','southern-counties-league-cup/data.json','southern-counties-cup/data.json','sevens-cup/data.json'].map(async path=>{
       const response=await fetch(new URL(path,base),{cache:'no-cache'});if(!response.ok)throw Error('Feed unavailable');return response.json();
     })).then(feeds=>TrackerAnswers.build(feeds)).catch(error=>{dataPromise=null;throw error;});
     return dataPromise;
@@ -30,7 +30,7 @@
       const data=await load();const result=TrackerAnswers.answer(data,question,context);context=result.context;
       entry.append(element('p','ask-answer',result.text));
       if(result.items.length){const list=element('ul','ask-answer-list');result.items.forEach(text=>list.append(element('li','',text)));entry.append(list);}
-      const link=element('a','ask-result-link','View '+({ 'newbury-fixtures/':'Newbury fixtures','national-ko/':'National Cup','southern-counties-league/':'Counties League','southern-counties-league-cup/':'League Cup','southern-counties-cup/':'Counties Cup'}[result.path]||'fixtures')+' →');link.href=new URL(result.path,base).href;entry.append(link);status.textContent='';
+      const link=element('a','ask-result-link','View '+({ 'newbury-fixtures/':'Newbury fixtures','national-ko/':'National Cup','southern-counties-league/':'Counties League','southern-counties-league-cup/':'League Cup','southern-counties-cup/':'Counties Cup','sevens-cup/':'Sevens Cup'}[result.path]||'fixtures')+' →');link.href=new URL(result.path,base).href;entry.append(link);status.textContent='';
     } catch(error) {entry.append(element('p','ask-answer','I couldn’t load the tracker data. Please try your question again.'));status.textContent='Data unavailable; you can retry.';}
     finally {send.disabled=false;suggestions.querySelectorAll('button').forEach(b=>b.disabled=false);entry.scrollIntoView({block:'nearest'});input.focus();}
   }

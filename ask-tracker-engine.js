@@ -4,7 +4,7 @@
   else root.TrackerAnswers = factory();
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
-  const pages = {national:'national-ko/',league:'southern-counties-league/',leagueCup:'southern-counties-league-cup/',cup:'southern-counties-cup/',sevens:'newbury-fixtures/'};
+  const pages = {national:'national-ko/',league:'southern-counties-league/',leagueCup:'southern-counties-league-cup/',cup:'southern-counties-cup/',sevens:'sevens-cup/'};
   const labels = {national:'National Cup',league:'Counties League',leagueCup:'League Cup',cup:'Counties Cup',sevens:'Sevens Cup'};
   const clean = s => String(s || '').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
   const canonical = s => ({'oxford city':'Oxford','high wycombe':'Wycombe','reigate':'Reigate & Banstead','st. albans':'St Albans'}[String(s).toLowerCase()] || s);
@@ -20,7 +20,7 @@
     return null;
   }
   function build(feeds) {
-    const [nb,national,league,lc,cup] = feeds;
+    const [nb,national,league,lc,cup,sevens] = feeds;
     const matches=[];
     function add(m,primary=false) {
       m.home=canonical(m.home);m.away=canonical(m.away);
@@ -42,8 +42,13 @@
     for (const round of cup.rounds) for(const t of round.ties) if(typeof t.home==='string'&&typeof t.away==='string') {
       add({home:t.home,away:t.away,hs:t.result?.homeScore,as:t.result?.awayScore,winner:t.result?.winner,scoreDisputed:t.result?.scoreDisputed,date:round.date,status:t.result?(t.result.type==='played'?'completed':'advanced'):'scheduled',competition:'cup',round:round.name});
     }
+    for(const group of sevens?.groups||[])for(const f of group.fixtures) add({id:f.id,home:f.home,away:f.away,hs:f.home_score,as:f.away_score,status:f.status,winner:f.winner,date:f.date,region:group.id,competition:'sevens'});
+    for(const m of matches.filter(m=>m.competition==='sevens'&&!m.region)){
+      const group=sevens?.groups.find(g=>g.fixtures.some(f=>canonical(f.home)===m.home&&canonical(f.away)===m.away&&f.date===m.date));
+      if(group)m.region=group.id;
+    }
     const teams=[...new Set(matches.flatMap(m=>[m.home,m.away]).filter(t=>t&&!/TBC|winner|loser/i.test(t)))];
-    return {matches,teams,league,lc,national,cup};
+    return {matches,teams,league,lc,national,cup,sevens};
   }
   const dateLabel=d=>d?new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'}):'Date TBC';
   function describe(m) {
@@ -71,6 +76,11 @@
     if(/which team.*most|who.*most wins|compare/.test(q)) return reply('I can show a named team’s recorded results or a competition table. Try “Counties League table” or “Newbury wins”.');
     if (!q) return reply('Ask about wins, results, goals, upcoming fixtures, standings or cup rounds.');
     if ((q.match(/\b20\d{2}\b/g)||[]).some(y=>!['2026','2027'].includes(y)) || /last season|2025|2024|boys|sophia|player|scorer|kickoff|kick off|what time|predict|probabilit|odds/.test(q)) return reply('I can answer questions about the recorded 2026/27 district girls’ team data. I don’t hold player statistics, earlier seasons or predictions.');
+    if(competition==='sevens'&&data.sevens&&/table|standing|position|points|leading|top of|rank|groups?|teams|entrants/.test(q)){
+      const region=/\beast\b/.test(q)?'east':/\bwest\b/.test(q)?'west':data.sevens.groups.find(g=>g.standings.some(t=>canonical(t.name)===team))?.id||'west';
+      const groups=/both|all groups/.test(q)?data.sevens.groups:data.sevens.groups.filter(g=>g.id===region);
+      return reply('Sevens Cup regional groups · '+dateLabel(data.sevens.regional_date)+'. '+(groups.every(g=>g.standings.every(t=>t.played===0))?'No results recorded yet; teams are unranked.':'Published regional standings.'),groups.flatMap(g=>[g.name+' group',...g.standings.map(t=>t.name+' · '+t.points+' pts · P '+t.played+' · W '+t.won+' D '+t.drawn+' L '+t.lost)]),pages.sevens);
+    }
     if (/table|standing|position|points|leading|top of|rank/.test(q)) {
       if(competition==='leagueCup') {
         const rows=data.lc.standings;
@@ -87,6 +97,7 @@
         const event=data.lc.finals.events.find(e=>e.teams.some(t=>canonical(t)===team));
         return event?reply(`${team} are listed in the ${event.name} on ${dateLabel(data.lc.finals.date)} at ${event.location}.`,event.teams,pages.leagueCup):reply(`No League Cup finals allocation is recorded for ${team}.`,[],pages.leagueCup);
       }
+      if(competition==='sevens'&&data.sevens) return reply('Sevens Cup: regional tournaments on '+dateLabel(data.sevens.regional_date)+'; Finals / Plate listed for '+dateLabel(data.sevens.finals.date)+'. Newbury’s allocation, venue and opponents are not confirmed.',[],pages.sevens);
       if(competition==='cup') return reply('Counties Cup: the published draw includes Round One, quarter-finals, semi-finals and final. These are draw stages; they are not all completed.',data.cup.rounds.map(r=>`${r.name} · ${dateLabel(r.date)}${r.venue?' · '+r.venue:''}`),pages.cup);
       const quarterDraw=data.national.round4||[];
       const quarterInfo=r=>r[1]+' v '+r[2]+' · '+(r[5]?.matchDate?dateLabel(r[5].matchDate):'Match date TBC')+' · Play by '+dateLabel(r[5]?.playBy||data.national.round_dates.quarterFinals.playBy);
@@ -107,6 +118,7 @@
       return reply(`${advanced.length?`${team} have ${advanced.length} recorded advancement(s) without a played score. `:''}${tie?`${team} are in the published National Cup Round Three draw against ${canonical(tie[1])===team?tie[2]:tie[1]}. The play-by deadline is ${dateLabel(data.national.round_dates.round3.playBy)}; this is not a confirmed match date.`:'No later National Cup round is recorded for this team.'}`,advanced.map(m=>`${m.home} v ${m.away} · ${m.winner} advanced; no played score`),pages.national);
     }
     let matches=data.matches.filter(m=>[m.home,m.away].includes(team)&&(!competition||m.competition===competition));
+    if(competition==='sevens'&&/\b(?:east|west)\b/.test(q))matches=matches.filter(m=>m.region===(/\beast\b/.test(q)?'east':'west'));
     if(found.length>1) matches=matches.filter(m=>[m.home,m.away].includes(found[1]));
     const played=matches.filter(scored);
     const goals=m=>m.home===team?[m.hs,m.as]:[m.as,m.hs];

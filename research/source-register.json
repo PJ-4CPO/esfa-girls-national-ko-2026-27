@@ -40,7 +40,8 @@
         "https://leaguehub365.com/c/M7KaxUmaPmUtJluX8jKy",
         "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9"
       ],
-      "method": "Read both groups, dates, entrants and fixture list. Newbury currently West. Do not infer venue from group name."
+      "method": "Read both groups, dates, entrants and fixture list. Newbury currently West. Do not infer venue from group name.",
+      "tracker_path": "sevens-cup/data.json"
     },
     {
       "order": 6,

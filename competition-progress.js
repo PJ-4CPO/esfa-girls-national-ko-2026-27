@@ -49,6 +49,17 @@
         stages: [...data.rounds.map(round => ({ label: round.name, detail: [roundDate(round.playBy ? { playBy: round.playBy } : { matchDate: round.date }), round.venue].filter(Boolean).join(' · '), complete: round.ties.every(tie => Boolean(tie.result?.winner)) })),
           { label: 'Champion', detail: 'Cup winner', symbol: '★', complete }] };
     }
+    if (kind === 'sevens') {
+      const matches=data.groups.flatMap(g=>g.fixtures);
+      const finished=matches.length>0&&matches.every(f=>f.status==='completed'||Boolean(f.winner));
+      return {title:'Tournament journey',summary:finished?'Regional tournaments complete':'Regional tournaments · '+formatDate(data.regional_date),
+        mode:finished?'Finals / Plate ahead':'Draw published',active:finished?1:0,earlier:'Complete',
+        stages:[
+          {label:'Regional tournaments',detail:formatDate(data.regional_date)+' · East / West',complete:finished},
+          {label:'Finals / Plate',detail:formatDate(data.finals.date)+' · Allocation TBC'},
+          {label:'Trophies decided',detail:'Winners to be confirmed',symbol:'★'}
+        ]};
+    }
     if (kind === 'league-cup') {
       const completed = data.fixtures.length > 0 && data.fixtures.every(match =>
         Number.isInteger(match.score?.home) && Number.isInteger(match.score?.away));
@@ -80,7 +91,7 @@
       if (i === view.active) item.setAttribute('aria-current', 'step');
       add(item, 'span', stage.complete ? '✓' : stage.symbol ?? String(i + 1), 'progress-marker');
       const words = add(item, 'span', '', 'progress-label');
-      const destinations = {national:['#round-1','#round-2','#round-3','#round-4'], 'league-cup':['#standings-section','#finals-section'], 'counties-cup':['#cup-round-0','#cup-round-1','#cup-round-2','#cup-round-3']};
+      const destinations = {sevens:['#groups-section','#finals-section'],national:['#round-1','#round-2','#round-3','#round-4'], 'league-cup':['#standings-section','#finals-section'], 'counties-cup':['#cup-round-0','#cup-round-1','#cup-round-2','#cup-round-3']};
       const destination = destinations[panel.dataset.competitionProgress]?.[i];
       const label = add(words, destination ? 'a' : 'strong', stage.label);
       if (destination) { label.href = destination; label.className = 'stage-link'; }
