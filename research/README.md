@@ -130,3 +130,10 @@ Schedule-only coverage in Newbury Fixtures: 12 December 2026 and 17 April 2027. 
 - League Cup Wales & West: captured all 28 published October match scores; existing four group tables reconcile.
 - Sevens West: replaced the December event placeholder with four Newbury fixtures on 12 December. April Finals/Plate entry retained; venue unconfirmed. No new tab created.
 - Added AGENTS.md, source-register.json and a dated source audit so future score-update requests follow the same source order and disclose coverage gaps.
+
+
+## 2 December 2026 — official National Cup quarter-final draw
+
+ESFA live Round Four: Merton v Newbury; Stockport v Liverpool; Canterbury v Brighton; Hull v Newcastle. All play by 9 January 2027. Only Canterbury v Brighton has a confirmed fixture date (9 January) and published venue (Seaview Holiday Park). Other match dates/venues TBC. Default 0–0 values are not results.
+
+Added round4, quarterFinals.playBy, Newbury fixture NB-30 (date null, play_by 2027-01-09), current round display and completed Round Three archive. Tournament journey and Q&A reflect published pairings and distinguish deadlines from fixture dates. No semi-final pairings inferred. No changes to prior played results, season statistics, Sevens, or unresolved Counties Cup scores.

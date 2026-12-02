@@ -1,7 +1,7 @@
 {
   "state": {
     "title": "Newbury District U11 Girls — Fixtures & Results 2026/27",
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-02",
     "scope": "Only Newbury's district representative girls' matches in the tracked competitions. Dates and scores reflect existing source records; future fixtures may move.",
     "quality": "Verified results are separated from scheduled, tentative, postponed and projected items."
   },
@@ -354,6 +354,19 @@
       "status": "scheduled",
       "note": "Sevens West group · venue TBC",
       "source": "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9"
+    },
+    {
+      "id": "NB-30",
+      "date": null,
+      "competition": "ESFA Girls’ National Knockout",
+      "home": "Merton",
+      "away": "Newbury",
+      "home_score": null,
+      "away_score": null,
+      "status": "scheduled",
+      "note": "Quarter-final · Match date TBC · Play by 9 Jan 2027",
+      "play_by": "2027-01-09",
+      "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946"
     }
   ]
 }

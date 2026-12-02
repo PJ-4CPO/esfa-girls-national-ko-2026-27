@@ -208,3 +208,10 @@ League now 12 results: St Albans 7–0 Wycombe and St Albans 4–5 Dacorum, both
 Newbury Sevens on 12 Dec is West, with Gloucester B, Oxford, Gloucester A and Stroud. No public venue verified. Four fixtures replace December event placeholder; April Finals/Plate remains unresolved. 29 Newbury feed entries; 13 played, record still 8W 1D 4L plus Barnet award, before resolving Cup score discrepancy.
 
 Counties Cup Newbury–Oxford and St Albans–Merton: live LeagueHub365 says 2–0 each; GPSFA says 1–0 each. Existing 1–0 values retained with under-review label, both sources recorded. User clarification pending; do not treat as resolved. League Cup live table GA/GF discrepancies with GPSFA also preserved. West region now includes 28 original October scores and original reconciled group tables.
+
+
+## 2 December 2026 — official National Cup quarter-final draw
+
+ESFA live Round Four: Merton v Newbury; Stockport v Liverpool; Canterbury v Brighton; Hull v Newcastle. All play by 9 January 2027. Only Canterbury v Brighton has a confirmed fixture date (9 January) and published venue (Seaview Holiday Park). Other match dates/venues TBC. Default 0–0 values are not results.
+
+Added round4, quarterFinals.playBy, Newbury fixture NB-30 (date null, play_by 2027-01-09), current round display and completed Round Three archive. Tournament journey and Q&A reflect published pairings and distinguish deadlines from fixture dates. No semi-final pairings inferred. No changes to prior played results, season statistics, Sevens, or unresolved Counties Cup scores.

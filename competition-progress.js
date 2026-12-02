@@ -22,7 +22,8 @@
   function describe(kind, data, now) {
     if (kind === 'league' || kind === 'fixtures') return calendar(now);
     if (kind === 'national') {
-      const rounds = [data.fixtures, data.round2, data.round3];
+      const rounds = [data.fixtures, data.round2, data.round3, data.round4];
+      const quarterDraw = Boolean(data.round4?.length);
       const dates = data.round_dates ?? {};
       const stageDate = key => roundDate(dates[key] ?? {});
       let active = rounds.reduce((index, ties, i) => ties?.length ? i : index, 0);
@@ -30,11 +31,11 @@
       const qualifiers = decided.map(tie => tie[5]?.winner || (tie[3] > tie[4] ? tie[1] : tie[2]));
       const roundComplete = data.round3.length > 0 && decided.length === data.round3.length;
       if (roundComplete) active = 3;
-      return { title: 'Tournament journey', summary: qualifiers.includes('Newbury') ? 'Newbury through to the quarter-finals' : ['Round One', 'Round Two', 'Round Three'][active] + ' draw published',
-        mode: roundComplete ? 'Quarter-final draw awaited' : decided.length ? 'Round Three · ' + decided.length + ' of ' + data.round3.length + ' ties decided' : 'Latest published draw', active, earlier: 'Earlier round',
+      return { title: 'Tournament journey', summary: quarterDraw ? 'Quarter-final draw published' : qualifiers.includes('Newbury') ? 'Newbury through to the quarter-finals' : ['Round One', 'Round Two', 'Round Three'][active] + ' draw published',
+        mode: quarterDraw ? 'Current round in the draw' : roundComplete ? 'Quarter-final draw awaited' : decided.length ? 'Round Three · ' + decided.length + ' of ' + data.round3.length + ' ties decided' : 'Latest published draw', active, earlier: 'Earlier round',
         stages: [
           { label: 'Round One', detail: 'Opening ties · ' + stageDate('round1'), complete: data.fixtures.length > 0 && data.fixtures.every(tie => ['Complete', 'Forfeit'].includes(tie[4])) }, { label: 'Round Two', detail: 'Last 32 · ' + stageDate('round2'), complete: data.round2.length > 0 && data.round2.every(tie => Number.isInteger(tie[3]) || tie[5]?.winner || tie[2] === 'Bye') },
-          { label: 'Round Three', detail: 'Last 16 · ' + stageDate('round3'), complete: data.round3.length > 0 && data.round3.every(tie => Number.isInteger(tie[3]) || tie[5]?.winner || tie[2] === 'Bye') }, { label: 'Quarter-finals', detail: 'Last 8 · ' + stageDate('quarterFinals') + (qualifiers.length ? ' · Qualified: ' + qualifiers.join(', ') : '') },
+          { label: 'Round Three', detail: 'Last 16 · ' + stageDate('round3'), complete: data.round3.length > 0 && data.round3.every(tie => Number.isInteger(tie[3]) || tie[5]?.winner || tie[2] === 'Bye') }, { label: 'Quarter-finals', detail: 'Last 8 · ' + stageDate('quarterFinals') + (!quarterDraw && qualifiers.length ? ' · Qualified: ' + qualifiers.join(', ') : '') },
           { label: 'Semi-finals', detail: 'Last 4 · ' + stageDate('semiFinals') }, { label: 'Final', detail: 'Last 2 · ' + stageDate('final') },
           { label: 'Champion', detail: 'Cup winner', symbol: '★' }
         ] };
@@ -79,7 +80,7 @@
       if (i === view.active) item.setAttribute('aria-current', 'step');
       add(item, 'span', stage.complete ? '✓' : stage.symbol ?? String(i + 1), 'progress-marker');
       const words = add(item, 'span', '', 'progress-label');
-      const destinations = {national:['#round-1','#round-2','#round-3'], 'league-cup':['#standings-section','#finals-section'], 'counties-cup':['#cup-round-0','#cup-round-1','#cup-round-2','#cup-round-3']};
+      const destinations = {national:['#round-1','#round-2','#round-3','#round-4'], 'league-cup':['#standings-section','#finals-section'], 'counties-cup':['#cup-round-0','#cup-round-1','#cup-round-2','#cup-round-3']};
       const destination = destinations[panel.dataset.competitionProgress]?.[i];
       const label = add(words, destination ? 'a' : 'strong', stage.label);
       if (destination) { label.href = destination; label.className = 'stage-link'; }

@@ -9,7 +9,7 @@ const ask=(q,c={})=>engine.answer(data,q,c,'2026-11-28');
 test('Newbury season totals count overlapping feeds once and separate Barnet award',()=>{
  assert.match(ask('How many games have Newbury won this season?').text,/8 wins, 1 draw and 4 losses from 13/);
  assert.match(ask('Newbury wins').text,/1 advancement without playing/);
- assert.equal(data.matches.filter(m=>[m.home,m.away].includes('Newbury')).length,29);
+ assert.equal(data.matches.filter(m=>[m.home,m.away].includes('Newbury')).length,30);
 });
 test('competition filter and follow-up preserve explicit scope',()=>{
  const a=ask('Newbury league wins');assert.match(a.text,/3 wins, 0 draws and 1 loss from 4/);
@@ -61,7 +61,7 @@ test('National Cup wins agree across feeds and qualify the winners without inven
  assert.deepEqual(r.filter(t=>Number.isInteger(t[3])).map(t=>[t[1],t[3],t[4],t[2]]),[['Maidstone',0,4,'Canterbury'],['Hull',2,0,'Leeds'],['Brighton',3,1,'Bexley'],['Newcastle',1,1,'Barnsley'],['Liverpool',9,0,'Rugby'],['Merton',5,2,'SE Essex'],['Bolton',2,2,'Stockport'],['Swansea',2,7,'Newbury']]);
  const nb=feeds[0].entries.find(m=>m.id==='NB-23');
  assert.deepEqual([nb.date,nb.status,nb.home_score,nb.away_score],['2026-11-28','completed',2,7]);
- assert.match(ask('Newbury National Cup stage').text,/through to.*quarter-finals.*Swansea 2–7 Newbury.*opponent and date TBC/);
+ assert.match(ask('Newbury National Cup stage').text,/through to.*quarter-finals.*Swansea 2–7 Newbury.*Merton v Newbury.*Match date TBC.*Play by 9 Jan 2027/);
  assert.match(ask('Swansea National Cup stage').text,/eliminated in.*Round Three/);
  assert.match(ask('Liverpool National Cup stage').text,/through to.*quarter-finals.*Liverpool 9–0 Rugby/);
  assert.match(ask('Rugby National Cup stage').text,/eliminated in.*Round Three/);
@@ -127,4 +127,18 @@ test('A and B squads do not match their parent district as an opponent',()=>{
  assert.equal(ask('Swansea A League Cup results').items.length,4);
  assert.equal(ask('Gloucester A League Cup results').items.length,3);
  assert.equal(ask('Swansea National Cup results').items.length,2);
+});
+
+test('quarter-final fixtures keep deadlines separate from confirmed dates',()=>{
+ assert.equal(feeds[1].round4.length,4);
+ assert.ok(feeds[1].round4.every(r=>r[3]===null&&r[4]===null&&r[5].playBy==='2027-01-09'));
+ assert.equal(feeds[1].round4.filter(r=>r[5].matchDate).length,1);
+ const nb=feeds[0].entries.find(r=>r.id==='NB-30');
+ assert.equal(nb.date,null);assert.equal(nb.home,'Merton');assert.equal(nb.play_by,'2027-01-09');
+ const fixtures=ask('Newbury National Cup fixtures');assert.equal(fixtures.items.length,1);
+ assert.match(fixtures.items[0],/Merton v Newbury.*Date TBC; play by 9 Jan 2027/);
+ const draw=ask('National Cup draw');assert.equal(draw.items.length,4);
+ assert.match(draw.items[0],/Merton v Newbury.*Match date TBC/);
+ assert.match(draw.items[2],/Canterbury v Brighton.*9 Jan 2027/);
+ assert.equal(data.matches.filter(m=>m.competition==='national'&&m.round===4).length,3);
 });

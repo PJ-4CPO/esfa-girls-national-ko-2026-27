@@ -1,7 +1,7 @@
 {
   "state": {
     "competition": "ESFA U11 Girls Inter-Association / National KO 2026/27",
-    "as_of": "2026-11-30",
+    "as_of": "2026-12-02",
     "teams_in_draw": 45,
     "round1_matches": 13,
     "round1_byes": 19,
@@ -517,12 +517,12 @@
     ]
   ],
   "public_progression": {
-    "Newbury": "Beat Oxford City 4–3; awarded the Barnet tie after Barnet conceded; won 7–2 away at Swansea on 28 November. Through to the quarter-finals; draw and date TBC."
+    "Newbury": "Through to the quarter-finals after winning 7–2 at Swansea. Next: away to Merton. Match date TBC; play by 9 January 2027."
   },
   "source": {
     "name": "English Schools’ Football Association (ESFA)",
     "url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
-    "verified": "2026-11-30",
+    "verified": "2026-12-02",
     "cross_check_url": "https://www.gpsfa.com/cups/regional-competitons/"
   },
   "round2": [
@@ -891,9 +891,62 @@
     "round3": {
       "playBy": "2026-11-28"
     },
-    "quarterFinals": {},
+    "quarterFinals": {
+      "playBy": "2027-01-09"
+    },
     "semiFinals": {},
     "final": {}
-  }
+  },
+  "round4": [
+    [
+      "4.01",
+      "Merton",
+      "Newbury",
+      null,
+      null,
+      {
+        "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+        "playBy": "2027-01-09",
+        "detail": "Match date TBC"
+      }
+    ],
+    [
+      "4.02",
+      "Stockport",
+      "Liverpool",
+      null,
+      null,
+      {
+        "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+        "playBy": "2027-01-09",
+        "detail": "Match date TBC"
+      }
+    ],
+    [
+      "4.03",
+      "Canterbury",
+      "Brighton",
+      null,
+      null,
+      {
+        "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+        "playBy": "2027-01-09",
+        "matchDate": "2027-01-09",
+        "detail": "9 Jan 2027",
+        "venue": "Seaview Holiday Park, St John's Road, Swalecliffe, Whitstable, CT5 2RY"
+      }
+    ],
+    [
+      "4.04",
+      "Hull",
+      "Newcastle",
+      null,
+      null,
+      {
+        "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+        "playBy": "2027-01-09",
+        "detail": "Match date TBC"
+      }
+    ]
+  ]
 }
-
