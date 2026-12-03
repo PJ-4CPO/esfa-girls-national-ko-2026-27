@@ -6,15 +6,15 @@ const engine=require('../ask-tracker-engine.js');
 const feeds=['newbury-fixtures/data.json','data.json','southern-counties-league/data.json','southern-counties-league-cup/data.json','southern-counties-cup/data.json','sevens-cup/data.json'].map(p=>JSON.parse(fs.readFileSync(path.join(__dirname,'..',p))));
 const data=engine.build(feeds);
 const ask=(q,c={})=>engine.answer(data,q,c,'2026-11-28');
-test('Newbury season totals count overlapping feeds once and separate Barnet award',()=>{
- assert.match(ask('How many games have Newbury won this season?').text,/8 wins, 1 draw and 4 losses from 13/);
- assert.match(ask('Newbury wins').text,/1 advancement without playing/);
+test('Newbury season totals count overlapping feeds once and separate awarded advancements',()=>{
+ assert.match(ask('How many games have Newbury won this season?').text,/7 wins, 1 draw and 4 losses from 12/);
+ assert.match(ask('Newbury wins').text,/2 advancements without playing/);
  assert.equal(data.matches.filter(m=>[m.home,m.away].includes('Newbury')).length,30);
 });
 test('competition filter and follow-up preserve explicit scope',()=>{
  const a=ask('Newbury league wins');assert.match(a.text,/3 wins, 0 draws and 1 loss from 4/);
  assert.match(ask('And goals?',a.context).text,/17 goals scored, 9 conceded/);
- assert.match(ask('Newbury wins overall',a.context).text,/8 wins/);
+ assert.match(ask('Newbury wins overall',a.context).text,/7 wins/);
 });
 test('biggest win uses margin, highest scoring match uses combined goals',()=>{
  assert.match(ask('Newbury’s biggest win').items[0],/6–0 Wycombe/);
@@ -27,8 +27,8 @@ test('next fixtures distinguish expected date from confirmed date and omit compl
  assert.doesNotMatch(a.text,/earlier scheduled fixture/);assert.doesNotMatch(a.items.join(' '),/21 Nov|Swansea/);
 });
 test('goals and clean sheets only include played matches',()=>{
- assert.match(ask('How many goals have Newbury scored?').text,/35 goals scored, 20 conceded/);
- assert.match(ask('Newbury clean sheets').text,/4 clean sheets/);
+ assert.match(ask('How many goals have Newbury scored?').text,/34 goals scored, 20 conceded/);
+ assert.match(ask('Newbury clean sheets').text,/3 clean sheets/);
 });
 test('unknown and unsupported requests do not invent answers',()=>{
  assert.match(ask('How many games have Arsenal won?').text,/don’t recognise/);
@@ -43,15 +43,15 @@ test('cup rounds are not mistaken for completed stages',()=>{
  assert.match(ask('Newbury League Cup finals').text,/Champions Trophy.*24 Apr 2027.*Woking/);
 });
 test('opponent lookup separates Oxford results across competitions',()=>{
- const a=ask('Who won Newbury v Oxford?');assert.equal(a.items.length,2);assert.match(a.items[0],/1–0 Oxford · Counties Cup/);assert.match(a.items[1],/4–3 Oxford · National Cup/);
+ const a=ask('Who won Newbury v Oxford?');assert.equal(a.items.length,2);assert.match(a.items[0],/Newbury v Oxford · Counties Cup.*Newbury advanced without a played score/);assert.match(a.items[1],/4–3 Oxford · National Cup/);
 });
 
 test('published Counties Cup results and next Newbury tie agree across feeds',()=>{
  const round=feeds[4].rounds[0];assert.ok(round.ties.every(t=>t.result?.winner));
- assert.deepEqual(round.ties.map(t=>[t.home,t.result.homeScore,t.result.awayScore,t.away]),[['Newbury',1,0,'Oxford'],['East Cornwall',0,2,'Gloucester'],['St Albans',1,0,'Merton']]);
+ assert.deepEqual(round.ties.map(t=>[t.home,t.result.homeScore,t.result.awayScore,t.away]),[['Newbury',null,null,'Oxford'],['East Cornwall',0,2,'Gloucester'],['St Albans',null,null,'Merton']]);
  const next=ask('Newbury Counties Cup fixtures');assert.equal(next.items.length,1);assert.match(next.items[0],/Gloucester v Newbury.*6 Mar 2027/);
- assert.match(ask('Newbury Counties Cup wins').text,/1 win, 0 draws and 0 losses from 1/);
- assert.match(ask('St Albans Counties Cup results').items[0],/St Albans 1–0 Merton/);
+ assert.match(ask('Newbury Counties Cup wins').text,/0 wins, 0 draws and 0 losses from 0.*1 advancement without playing/);
+ assert.match(ask('St Albans Counties Cup results').items[0],/St Albans v Merton.*St Albans advanced without a played score/);
  assert.equal(feeds[0].entries.filter(m=>m.id==='NB-26').length,1);
 });
 
@@ -113,7 +113,7 @@ test('Sevens West fixtures replace the placeholder without changing played total
  const list=ask('Newbury Sevens fixtures').items;
  assert.equal(list.length,5);assert.equal(list.filter(s=>/12 Dec 2026/.test(s)).length,4);
  assert.ok(list.some(s=>/Gloucester B v Newbury/.test(s)));
- assert.match(ask('Newbury wins').text,/8 wins, 1 draw and 4 losses from 13/);
+ assert.match(ask('Newbury wins').text,/7 wins, 1 draw and 4 losses from 12/);
 });
 test('Wales and West scorelines reconcile published group goals and outcomes',()=>{
  const region=feeds[3].other_region;assert.equal(region.fixtures.length,28);
@@ -126,7 +126,7 @@ test('Wales and West scorelines reconcile published group goals and outcomes',()
 test('A and B squads do not match their parent district as an opponent',()=>{
  assert.equal(ask('Swansea A League Cup results').items.length,4);
  assert.equal(ask('Gloucester A League Cup results').items.length,3);
- assert.equal(ask('Swansea National Cup results').items.length,2);
+ assert.equal(ask('Swansea National Cup results').items.length,3);
 });
 
 test('quarter-final fixtures keep deadlines separate from confirmed dates',()=>{
@@ -158,5 +158,19 @@ test('both Sevens draws contain exactly ten distinct pairings and four fixtures 
  const west=ask('Newbury Sevens group');assert.match(west.text,/unranked/);assert.match(west.items.join(' '),/Gloucester A.*Gloucester B.*Newbury.*Oxford.*Stroud/);
  assert.equal(ask('Newbury Sevens fixtures').path,'sevens-cup/');
  assert.match(ask('Sevens finals').text,/17 Apr 2027.*not confirmed/);
- assert.match(ask('Newbury wins').text,/8 wins, 1 draw and 4 losses from 13/);
+ assert.match(ask('Newbury wins').text,/7 wins, 1 draw and 4 losses from 12/);
+});
+
+test('assumed Counties Cup awards preserve source observations but never contribute goals or wins',()=>{
+ for(const id of ['R1-1','R1-3']) {
+  const t=feeds[4].rounds[0].ties.find(t=>t.id===id);
+  assert.equal(t.result.type,'assumed-awarded');assert.equal(t.result.awardBasis,'assumed');
+  assert.equal(t.result.homeScore,null);assert.equal(t.result.awayScore,null);
+  assert.deepEqual(t.result.published_observations.map(o=>o.homeScore),[1,2]);
+  const match=data.matches.find(m=>m.competition==='cup'&&m.home===t.home&&m.away===t.away);
+  assert.equal(match.status,'advanced');assert.equal(match.winner,t.home);
+ }
+ assert.match(ask('Newbury Counties Cup goals').text,/0 goals scored, 0 conceded.*0 recorded played games/);
+ assert.match(ask('St Albans Counties Cup wins').text,/0 wins.*0 recorded played games.*1 advancement without playing/);
+ assert.doesNotMatch(ask('Newbury goals').text,/under review|provisional/);
 });

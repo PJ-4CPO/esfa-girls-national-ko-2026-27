@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-03",
+  "scope": "Girls Southern Counties Cup Round One only",
+  "authorization": "Paul requested the existing no-score advancement presentation for both disputed ties.",
+  "evidence_status": "User-directed assumption; opponent forfeitures not independently confirmed by either publisher.",
+  "matches": [
+    {
+      "id": "R1-1",
+      "home": "Newbury",
+      "away": "Oxford",
+      "result": {
+        "homeScore": null,
+        "awayScore": null,
+        "winner": "Newbury",
+        "type": "assumed-awarded",
+        "awardBasis": "assumed",
+        "note": "Advanced without a played score",
+        "interpretationDate": "2026-12-03",
+        "interpretationBasis": "User-directed working assumption: opponent unable to field a team; forfeiture not independently confirmed.",
+        "published_observations": [
+          {
+            "source": "https://www.gpsfa.com/southern-counties-cup/",
+            "homeScore": 1,
+            "awayScore": 0,
+            "checkedOn": "2026-12-03"
+          },
+          {
+            "source": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
+            "homeScore": 2,
+            "awayScore": 0,
+            "checkedOn": "2026-12-03"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R1-3",
+      "home": "St Albans",
+      "away": "Merton",
+      "result": {
+        "homeScore": null,
+        "awayScore": null,
+        "winner": "St Albans",
+        "type": "assumed-awarded",
+        "awardBasis": "assumed",
+        "note": "Advanced without a played score",
+        "interpretationDate": "2026-12-03",
+        "interpretationBasis": "User-directed working assumption: opponent unable to field a team; forfeiture not independently confirmed.",
+        "published_observations": [
+          {
+            "source": "https://www.gpsfa.com/southern-counties-cup/",
+            "homeScore": 1,
+            "awayScore": 0,
+            "checkedOn": "2026-12-03"
+          },
+          {
+            "source": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
+            "homeScore": 2,
+            "awayScore": 0,
+            "checkedOn": "2026-12-03"
+          }
+        ]
+      }
+    }
+  ],
+  "policy": "Retain original published scores as observations only; exclude these ties from played games, wins, goals and clean sheets. Winner progression unchanged."
+}

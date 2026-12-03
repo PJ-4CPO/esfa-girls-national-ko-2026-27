@@ -1,7 +1,7 @@
 {
   "competition": "Southern Counties Girls’ Cup",
   "season": "2026/27",
-  "checkedOn": "2026-12-01",
+  "checkedOn": "2026-12-03",
   "source": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
   "rounds": [
     {
@@ -13,19 +13,26 @@
           "home": "Newbury",
           "away": "Oxford",
           "result": {
-            "homeScore": 1,
-            "awayScore": 0,
+            "homeScore": null,
+            "awayScore": null,
             "winner": "Newbury",
-            "type": "played",
-            "note": "Final",
-            "scoreDisputed": true,
-            "source": "https://www.gpsfa.com/southern-counties-cup/",
-            "published_alternatives": [
+            "type": "assumed-awarded",
+            "awardBasis": "assumed",
+            "note": "Advanced without a played score",
+            "interpretationDate": "2026-12-03",
+            "interpretationBasis": "User-directed working assumption: opponent unable to field a team; forfeiture not independently confirmed.",
+            "published_observations": [
+              {
+                "source": "https://www.gpsfa.com/southern-counties-cup/",
+                "homeScore": 1,
+                "awayScore": 0,
+                "checkedOn": "2026-12-03"
+              },
               {
                 "source": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
                 "homeScore": 2,
                 "awayScore": 0,
-                "checkedOn": "2026-12-01"
+                "checkedOn": "2026-12-03"
               }
             ]
           }
@@ -47,19 +54,26 @@
           "home": "St Albans",
           "away": "Merton",
           "result": {
-            "homeScore": 1,
-            "awayScore": 0,
+            "homeScore": null,
+            "awayScore": null,
             "winner": "St Albans",
-            "type": "played",
-            "note": "Final",
-            "scoreDisputed": true,
-            "source": "https://www.gpsfa.com/southern-counties-cup/",
-            "published_alternatives": [
+            "type": "assumed-awarded",
+            "awardBasis": "assumed",
+            "note": "Advanced without a played score",
+            "interpretationDate": "2026-12-03",
+            "interpretationBasis": "User-directed working assumption: opponent unable to field a team; forfeiture not independently confirmed.",
+            "published_observations": [
+              {
+                "source": "https://www.gpsfa.com/southern-counties-cup/",
+                "homeScore": 1,
+                "awayScore": 0,
+                "checkedOn": "2026-12-03"
+              },
               {
                 "source": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
                 "homeScore": 2,
                 "awayScore": 0,
-                "checkedOn": "2026-12-01"
+                "checkedOn": "2026-12-03"
               }
             ]
           }

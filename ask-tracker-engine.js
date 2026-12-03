@@ -54,7 +54,7 @@
   function describe(m) {
     const title=m.event?`${m.home} · ${m.event}`:`${m.home} ${scored(m)?`${m.hs}–${m.as}`:'v'} ${m.away}`;
     const date=m.date?dateLabel(m.date):m.expected?`Expected ${dateLabel(m.expected)}; date TBC`:m.playBy?`Date TBC; play by ${dateLabel(m.playBy)}`:'Date TBC';
-    return `${title}${m.meta?.penalties?` · ${m.winner} won ${m.winner===m.home?m.meta.penalties.home:m.meta.penalties.away}–${m.winner===m.home?m.meta.penalties.away:m.meta.penalties.home} on penalties after extra time`:''} · ${labels[m.competition]} · ${date}${m.scoreDisputed?' · Score under review':''}${m.status==='advanced'?' · Advanced without a played score':m.status==='postponed'?' · Postponed':''}`;
+    return `${title}${m.meta?.penalties?` · ${m.winner} won ${m.winner===m.home?m.meta.penalties.home:m.meta.penalties.away}–${m.winner===m.home?m.meta.penalties.away:m.meta.penalties.home} on penalties after extra time`:''} · ${labels[m.competition]} · ${date}${m.scoreDisputed?' · Score under review':''}${m.status==='advanced'?` · ${m.winner} advanced without a played score`:m.status==='postponed'?' · Postponed':''}`;
   }
   function answer(data,question,previous={},today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'})) {
     let q=clean(question);
@@ -150,7 +150,7 @@
       return reply(`${scope}: ${gf} goals scored, ${ga} conceded, goal difference ${gf-ga>=0?'+':''}${gf-ga}, and ${played.filter(m=>goals(m)[1]===0).length} clean sheets across ${played.length} recorded played games.${partial}`);
     }
     if(/won|wins?|lost|loss|draw|drawn|played|record|results?|form|how many games|how many matches/.test(q)) {
-      if((/results?|form/.test(q)&&!/how many/.test(q)) || (found.length>1&&/who won|score/.test(q))) return reply(`${scope}: ${played.length} recorded played results.${found.length>1?' Matches without a recorded score are excluded.':''}${partial}`,played.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(describe));
+      if((/results?|form/.test(q)&&!/how many/.test(q)) || (found.length>1&&/who won|score/.test(q))) return reply(`${scope}: ${played.length} recorded played results${matches.some(m=>m.status==='advanced')?' plus advancement without a played score':''}.${partial}`,matches.filter(m=>scored(m)||m.status==='advanced').slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).map(describe));
       const awards=matches.filter(m=>m.status==='advanced'&&m.winner===team).length;
       return reply(`${scope}: ${noun(wins.length,'win','wins')}, ${noun(draws.length,'draw','draws')} and ${noun(losses.length,'loss','losses')} from ${noun(played.length,'recorded played game','recorded played games')} in 2026/27.${awards?` Plus ${noun(awards,'advancement','advancements')} without playing, excluded from the win and played totals.`:''}${partial}`);
     }
