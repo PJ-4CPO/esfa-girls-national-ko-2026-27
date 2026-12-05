@@ -13,7 +13,7 @@
   const log=element('div','ask-log');log.setAttribute('role','log');log.setAttribute('aria-label','Questions and answers');log.setAttribute('aria-live','polite');
   const form=element('form','ask-form');const label=element('label','','Your question');label.htmlFor='ask-question';
   const row=element('div','ask-input-row');const input=element('input');input.id='ask-question';input.name='question';input.type='text';input.maxLength=240;input.required=true;input.autocomplete='off';input.placeholder='How many games have Newbury won?';
-  const send=element('button','','Ask');send.type='submit';const mic=element('button','ask-mic','Voice');mic.type='button';mic.title='Speak a question';row.append(input,mic,send);form.append(label,row);
+  const send=element('button','','Ask');send.type='submit';const mic=element('button','ask-mic','');mic.type='button';mic.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-3 0h6"/></svg>';row.append(input,mic,send);form.append(label,row);
   const status=element('p','ask-status');status.setAttribute('role','status');
   const footer=element('p','ask-footnote','Answers use the site’s stored data. Awarded ties are separate from played results.');
   const voiceNote=element('p','ask-voice-note','Voice uses your browser’s speech service and may send audio to its provider. Review the text before pressing Ask.');
