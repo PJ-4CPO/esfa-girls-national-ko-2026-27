@@ -181,3 +181,33 @@ test('assumed Counties Cup awards preserve source observations but never contrib
  const n=feeds[0].entries.find(x=>x.id==='NB-15');assert.deepEqual([n.home_score,n.away_score,n.status],[1,2,'completed']);
  assert.ok(l.upcoming.some(x=>x[0]==='Reigate & Banstead'&&x[1]==='St Albans'&&x[2]==='2026-12-05'));
  });
+
+test('named summaries combine match statistics with the correct published tables',()=>{
+ const a=ask('Summarise Gloucester statistics');
+ assert.match(a.text,/Gloucester:.*recorded played games.*goals scored/);
+ assert.match(a.items.join(' '),/Counties League published table.*Gloucester.*8 pts.*P 5/);
+ assert.ok(a.items.some(s=>s.startsWith('Counties Cup ·')));
+ assert.match(ask('Newbury season summary').text,/8 wins, 1 draw and 4 losses from 13.*36 goals scored, 21 conceded.*2 advancement/);
+ const sw=ask('Swansea A League Cup summary');
+ assert.match(sw.items.join(' '),/Wales & West · Group 3 published table.*Swansea A/);
+ assert.doesNotMatch(sw.items.join(' '),/Central & East published table/);
+});
+test('all-team summaries cover each exact team and honour competition filters',()=>{
+ const league=ask('Summarise statistics for all teams in the Counties League');
+ assert.equal(league.items.length,7);
+ assert.match(league.items.find(s=>s.startsWith('Newbury ·')),/P 5 · W 4 D 0 L 1 · GF 19 GA 10/);
+ const all=ask('All teams summary');assert.equal(all.items.length,data.teams.length);
+ assert.equal(all.items.filter(s=>s.startsWith('Gloucester A ·')).length,1);
+ assert.equal(all.items.filter(s=>s.startsWith('Gloucester B ·')).length,1);
+ const cup=ask('All teams Counties Cup summary');
+ assert.match(cup.items.find(s=>s.startsWith('Newbury ·')),/P 0.*GF 0 GA 0.*1 unplayed advancement/);
+ const sevens=ask('All teams Sevens summary');assert.equal(sevens.items.length,10);assert.ok(sevens.items.every(s=>/P 0 · W 0 D 0 L 0/.test(s)));
+});
+test('League Cup table queries include the named team region or all regional groups',()=>{
+ assert.match(ask('Swansea A League Cup table').items.join(' '),/Wales & West · Group 3.*Swansea A/);
+ assert.doesNotMatch(ask('Swansea A League Cup table').items.join(' '),/Central & East/);
+ assert.match(ask('League Cup table').items.join(' '),/Central & East.*Wales & West · Group 4/);
+ assert.match(ask('Newbury League Cup table').items.join(' '),/Central & East/);
+});
+
+test('unknown team summaries do not silently use Newbury',()=>{assert.match(ask('Arsenal summary').text,/don’t recognise/);assert.match(ask('Saint Albans summary').text,/St Albans:/);});

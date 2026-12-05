@@ -233,3 +233,8 @@ Paul directed Newbury–Oxford and St Albans–Merton to be represented as passe
 Live LeagueHub365 fixtures, results grid and table confirm Gloucester 1–2 Newbury and Woking 1–3 Dacorum. Added both once, removed their unplayed entries and completed Newbury NB-15. League now has 14 results and 28 unplayed fixtures (42 total). Published standings order preserved: Newbury, Dacorum, St Albans, Gloucester, Reigate & Banstead, Wycombe, Woking. Newbury lead with 13 points from five games (4W/0D/1L, 19GF/10GA). All standings columns reconcile to recorded scores using 3/2/1 points.
 
 Newbury across competitions: 13 played, 8W/1D/4L, 36GF/21GA, three clean sheets, plus two unplayed advancements. Next dated fixtures are four Sevens games on 12 December. Other competition sources were checked and unchanged; Reigate–St Albans has no score. GPSFA lags today's two league results. See research/source-audit-2026-12-05.json. Existing Counties Cup assumed awards are preserved.
+
+
+## 5 December 2026 — Ask the tracker voice and all teams
+
+Added optional browser voice input (editable transcript then Ask), exact-team selector and All teams summaries. Summary totals use recorded match scorelines and keep awards separate. Published table positions/points and team breakdowns cover Counties League, both League Cup regions and both Sevens groups. Named A/B squads remain separate; no forecasts or kickoff times added. Shared cache versions refreshed on all six pages. See research/ask-tracker.md for voice support, privacy and verification limits. Match data is unchanged.

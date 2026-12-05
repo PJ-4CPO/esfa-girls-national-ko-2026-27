@@ -6,7 +6,7 @@
   'use strict';
   const pages = {national:'national-ko/',league:'southern-counties-league/',leagueCup:'southern-counties-league-cup/',cup:'southern-counties-cup/',sevens:'sevens-cup/'};
   const labels = {national:'National Cup',league:'Counties League',leagueCup:'League Cup',cup:'Counties Cup',sevens:'Sevens Cup'};
-  const clean = s => String(s || '').toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const clean = s => String(s || '').toLowerCase().replace(/[’']/g,'').replace(/saint albans/g,'st albans').replace(/[^a-z0-9]+/g,' ').trim();
   const canonical = s => ({'oxford city':'Oxford','high wycombe':'Wycombe','reigate':'Reigate & Banstead','st. albans':'St Albans'}[String(s).toLowerCase()] || s);
   const scored = m => Number.isInteger(m.hs) && Number.isInteger(m.as) && m.status === 'completed';
   function comp(text) {
@@ -50,6 +50,23 @@
     const teams=[...new Set(matches.flatMap(m=>[m.home,m.away]).filter(t=>t&&!/TBC|winner|loser/i.test(t)))];
     return {matches,teams,league,lc,national,cup,sevens};
   }
+  function tableGroups(data, competition) {
+    const groups=[];
+    if(!competition||competition==='league') groups.push({competition:'league',name:'Counties League',rows:data.league.standings.map((r,i)=>({name:r[0],position:i+1,played:r[1],won:r[2],drawn:r[3],lost:r[4],goals_for:r[5],goals_against:r[6],points:r[7]}))});
+    if(!competition||competition==='leagueCup') {
+      groups.push({competition:'leagueCup',name:'League Cup · Central & East',rows:data.lc.standings});
+      for(const g of data.lc.other_region.groups)groups.push({competition:'leagueCup',name:'League Cup · Wales & West · Group '+g.group,rows:g.standings});
+    }
+    if(!competition||competition==='sevens')for(const g of data.sevens?.groups||[])groups.push({competition:'sevens',name:'Sevens Cup · '+g.name,rows:g.standings});
+    return groups;
+  }
+  function stats(matches,team) {
+    const played=matches.filter(m=>scored(m)&&[m.home,m.away].includes(team));
+    const scores=played.map(m=>m.home===team?[m.hs,m.as]:[m.as,m.hs]);
+    return {played:played.length,w:scores.filter(s=>s[0]>s[1]).length,d:scores.filter(s=>s[0]===s[1]).length,l:scores.filter(s=>s[0]<s[1]).length,gf:scores.reduce((n,s)=>n+s[0],0),ga:scores.reduce((n,s)=>n+s[1],0),clean:scores.filter(s=>s[1]===0).length,awards:matches.filter(m=>m.status==='advanced'&&m.winner===team).length};
+  }
+  const statLine=s=>`P ${s.played} · W ${s.w} D ${s.d} L ${s.l} · GF ${s.gf} GA ${s.ga} · GD ${s.gf-s.ga>=0?'+':''}${s.gf-s.ga} · ${s.clean} clean sheets${s.awards?' · '+s.awards+' unplayed advancement(s)':''}`;
+  const tableLine=r=>`${r.name} · ${r.played===0?'Unranked':'position '+r.position} · ${r.points} pts · P ${r.played} · W ${r.won} D ${r.drawn} L ${r.lost} · GF ${r.goals_for} GA ${r.goals_against}`;
   const dateLabel=d=>d?new Date(d+'T12:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/London'}):'Date TBC';
   function describe(m) {
     const title=m.event?`${m.home} · ${m.event}`:`${m.home} ${scored(m)?`${m.hs}–${m.as}`:'v'} ${m.away}`;
@@ -62,20 +79,39 @@
     const found=data.teams.filter(t=>(' '+q+' ').includes(' '+clean(t)+' ')).sort((a,b)=>b.length-a.length);
     // A named A/B squad must not also match its parent district as a second opponent.
     for(let i=found.length-1;i>=0;i--) if(found.some((other,j)=>j!==i&&other.length>found[i].length&&(' '+clean(other)+' ').includes(' '+clean(found[i])+' '))) found.splice(i,1);
-    for(const [alias,team] of [['high wycombe','Wycombe'],['reigate','Reigate & Banstead'],['oxford city','Oxford']]) if((' '+q+' ').includes(' '+alias+' ')&&!found.includes(team)) found.push(team);
+    for(const [alias,team] of [['high wycombe','Wycombe'],['reigate','Reigate & Banstead'],['oxford city','Oxford'],['newbury district','Newbury']]) if((' '+q+' ').includes(' '+alias+' ')&&!found.includes(team)) found.push(team);
     const team=found[0]||previous.team||'Newbury';
     const competition=/all competitions|overall|whole season/.test(q)?null:comp(question)||previous.competition||null;
     const context={team,competition};
     const noun=(n,one,many)=>`${n} ${n===1?one:many}`;
     const reply=(text,items=[],path=null)=>({text,items,path:path||(competition?pages[competition]:team==='Newbury'?'newbury-fixtures/':'national-ko/'),context});
     const subject=q.match(/(?:games|matches) (?:have|has) (.+?) (?:won|lost|drawn|played|scored)/)?.[1] || q.match(/what about (.+?) (?:wins|losses|results)/)?.[1];
-    const bareSubject=!found.length?q.match(/^([a-z]+(?: [a-z]+)?) (?:wins|losses|results|fixtures|biggest win)$/)?.[1]:null;
-    if(bareSubject&&!['our','their','season','all','league','national cup','counties cup','county cup','league cup'].includes(bareSubject)) return reply('I don’t recognise that team in the stored tracker data. Try a team listed in the competition pages.');
+    const bareSubject=!found.length?q.match(/^([a-z]+(?: [a-z]+)?) (?:wins|losses|results|fixtures|biggest win|summary|statistics|stats|overview|season summary)$/)?.[1]:null;
+    if(bareSubject&&!['our','their','season','all','all teams','every team','each team','league','national cup','counties cup','county cup','league cup'].includes(bareSubject)) return reply('I don’t recognise that team in the stored tracker data. Try a team listed in the competition pages.');
     if(/\bcup\b/.test(q)&&!comp(question)&&!previous.competition) return reply('Which cup do you mean? Please specify National Cup, League Cup, Counties Cup or Sevens Cup.');
     if(subject && !data.teams.some(t=>clean(t)===subject) && !['we','they','newbury district'].includes(subject)) return reply('I don’t recognise that team in the stored tracker data. Try Newbury or a team listed in the competition pages.');
     if(/which team.*most|who.*most wins|compare/.test(q)) return reply('I can show a named team’s recorded results or a competition table. Try “Counties League table” or “Newbury wins”.');
     if (!q) return reply('Ask about wins, results, goals, upcoming fixtures, standings or cup rounds.');
     if ((q.match(/\b20\d{2}\b/g)||[]).some(y=>!['2026','2027'].includes(y)) || /last season|2025|2024|boys|sophia|player|scorer|kickoff|kick off|what time|predict|probabilit|odds/.test(q)) return reply('I can answer questions about the recorded 2026/27 district girls’ team data. I don’t hold player statistics, earlier seasons or predictions.');
+    const summary=/summar|statistics|stats|overview|tell me about|how (?:are|is).*doing/.test(q);
+    const allTeams=/all teams|every team|each team|team summaries/.test(q);
+    if(summary||allTeams) {
+      const relevant=data.matches.filter(m=>!competition||m.competition===competition);
+      const teams=allTeams?data.teams.filter(t=>relevant.some(m=>[m.home,m.away].includes(t))||tableGroups(data,competition).some(g=>g.rows.some(r=>canonical(r.name)===t))).sort((a,b)=>a.localeCompare(b,'en-GB')):[team];
+      if(allTeams)return reply(`Recorded ${competition?labels[competition]+' ':''}team summaries for 2026/27. Played scorelines only; unplayed advancements are separate. Coverage varies by team and competition. A/B squads remain separate.`,teams.map(t=>t+' · '+statLine(stats(relevant,t))+tableGroups(data,competition).flatMap(g=>g.rows.filter(r=>canonical(r.name)===t).map(r=>' · '+g.name+': '+(r.played===0?'unranked':'position '+r.position)+', '+r.points+' pts')).join('')),competition?pages[competition]:'southern-counties-league/');
+      const totals=stats(relevant,team);
+      const items=[];
+      for(const key of Object.keys(labels)){
+        if(competition&&competition!==key)continue;
+        const games=relevant.filter(m=>m.competition===key&&[m.home,m.away].includes(team));
+        if(games.length)items.push(labels[key]+' · '+statLine(stats(games,team)));
+      }
+      for(const g of tableGroups(data,competition)){
+        const r=g.rows.find(r=>canonical(r.name)===team);
+        if(r)items.push(g.name+' published table · '+tableLine(r));
+      }
+      return reply(`${team}${competition?' · '+labels[competition]:''}: ${noun(totals.w,'win','wins')}, ${noun(totals.d,'draw','draws')} and ${noun(totals.l,'loss','losses')} from ${totals.played} recorded played games; ${totals.gf} goals scored, ${totals.ga} conceded and ${totals.clean} clean sheets.${totals.awards?' Plus '+totals.awards+' advancement(s) without playing.':''} Played totals use match scorelines; published table figures are shown separately. Shootout progression does not change a drawn match score. Coverage is limited to stored competitions.`,items,competition?pages[competition]:team==='Newbury'?'newbury-fixtures/':'southern-counties-league/');
+    }
     if(competition==='sevens'&&data.sevens&&/table|standing|position|points|leading|top of|rank|groups?|teams|entrants/.test(q)){
       const region=/\beast\b/.test(q)?'east':/\bwest\b/.test(q)?'west':data.sevens.groups.find(g=>g.standings.some(t=>canonical(t.name)===team))?.id||'west';
       const groups=/both|all groups/.test(q)?data.sevens.groups:data.sevens.groups.filter(g=>g.id===region);
@@ -83,9 +119,12 @@
     }
     if (/table|standing|position|points|leading|top of|rank/.test(q)) {
       if(competition==='leagueCup') {
-        const rows=data.lc.standings;
-        const r=rows.find(r=>canonical(r.name)===team);
-        return reply(`${r?`${team}: position ${r.position}, ${r.points} points from ${r.played} games. `:''}League Cup — Central & East, Tournament One.`,rows.map(r=>`${r.position}. ${r.name} · ${r.points} pts · P ${r.played} · W ${r.won} D ${r.drawn} L ${r.lost}`),pages.leagueCup);
+        let groups=tableGroups(data,'leagueCup');
+        if(/wales|west/.test(q))groups=groups.filter(g=>g.name.includes('West'));
+        else if(/central|east/.test(q))groups=groups.filter(g=>g.name.includes('East'));
+        else if(found.length||previous.team)groups=groups.filter(g=>g.rows.some(r=>canonical(r.name)===team));
+        if(!groups.length)return reply(`No published League Cup table is stored for ${team}.`,[],pages.leagueCup);
+        return reply('Published League Cup regional tables · Tournament One.',groups.flatMap(g=>[g.name,...g.rows.map(tableLine)]),pages.leagueCup);
       }
       if(competition&&competition!=='league') return reply('There is no league table for that knockout competition. Ask which round is published instead.');
       const rows=data.league.standings;
