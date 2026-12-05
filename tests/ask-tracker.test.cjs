@@ -5,16 +5,16 @@ const path=require('node:path');
 const engine=require('../ask-tracker-engine.js');
 const feeds=['newbury-fixtures/data.json','data.json','southern-counties-league/data.json','southern-counties-league-cup/data.json','southern-counties-cup/data.json','sevens-cup/data.json'].map(p=>JSON.parse(fs.readFileSync(path.join(__dirname,'..',p))));
 const data=engine.build(feeds);
-const ask=(q,c={})=>engine.answer(data,q,c,'2026-11-28');
+const ask=(q,c={})=>engine.answer(data,q,c,'2026-12-05');
 test('Newbury season totals count overlapping feeds once and separate awarded advancements',()=>{
- assert.match(ask('How many games have Newbury won this season?').text,/7 wins, 1 draw and 4 losses from 12/);
+ assert.match(ask('How many games have Newbury won this season?').text,/8 wins, 1 draw and 4 losses from 13/);
  assert.match(ask('Newbury wins').text,/2 advancements without playing/);
  assert.equal(data.matches.filter(m=>[m.home,m.away].includes('Newbury')).length,30);
 });
 test('competition filter and follow-up preserve explicit scope',()=>{
- const a=ask('Newbury league wins');assert.match(a.text,/3 wins, 0 draws and 1 loss from 4/);
- assert.match(ask('And goals?',a.context).text,/17 goals scored, 9 conceded/);
- assert.match(ask('Newbury wins overall',a.context).text,/7 wins/);
+ const a=ask('Newbury league wins');assert.match(a.text,/4 wins, 0 draws and 1 loss from 5/);
+ assert.match(ask('And goals?',a.context).text,/19 goals scored, 10 conceded/);
+ assert.match(ask('Newbury wins overall',a.context).text,/8 wins/);
 });
 test('biggest win uses margin, highest scoring match uses combined goals',()=>{
  assert.match(ask('Newbury’s biggest win').items[0],/6–0 Wycombe/);
@@ -23,11 +23,11 @@ test('biggest win uses margin, highest scoring match uses combined goals',()=>{
  assert.equal(engine.answer(copy,'Newbury biggest win').items.length,2);
 });
 test('next fixtures distinguish expected date from confirmed date and omit completed past fixtures',()=>{
- const a=ask('Who are Newbury playing next?');assert.match(a.items[0],/Gloucester v Newbury.*5 Dec 2026/);
+ const a=ask('Who are Newbury playing next?');assert.equal(a.items.length,4);assert.ok(a.items.every(s=>/12 Dec 2026/.test(s)));assert.doesNotMatch(a.items.join(' '),/Gloucester v Newbury.*5 Dec/);
  assert.doesNotMatch(a.text,/earlier scheduled fixture/);assert.doesNotMatch(a.items.join(' '),/21 Nov|Swansea/);
 });
 test('goals and clean sheets only include played matches',()=>{
- assert.match(ask('How many goals have Newbury scored?').text,/34 goals scored, 20 conceded/);
+ assert.match(ask('How many goals have Newbury scored?').text,/36 goals scored, 21 conceded/);
  assert.match(ask('Newbury clean sheets').text,/3 clean sheets/);
 });
 test('unknown and unsupported requests do not invent answers',()=>{
@@ -99,21 +99,21 @@ test('Stockport shootout uses home-away penalty fields but describes winner firs
 });
 
 test('league source results reconcile every standings column and fixture coverage',()=>{
- const l=feeds[2];assert.equal(l.results.length,12);
+ const l=feeds[2];assert.equal(l.results.length,14);
  for(const [team,p,w,d,loss,gf,ga,pts] of l.standings){
    const games=l.results.filter(r=>r[0]===team||r[3]===team);
    const scores=games.map(r=>r[0]===team?[r[1],r[2]]:[r[2],r[1]]);
    assert.deepEqual([games.length,scores.filter(s=>s[0]>s[1]).length,scores.filter(s=>s[0]===s[1]).length,scores.filter(s=>s[0]<s[1]).length,scores.reduce((n,s)=>n+s[0],0),scores.reduce((n,s)=>n+s[1],0)],[p,w,d,loss,gf,ga]);
    assert.equal(pts,3*w+2*d+loss);
  }
- assert.match(ask('Dacorum league position').text,/position 2, 10 points from 5 games/);
+ assert.match(ask('Dacorum league position').text,/position 2, 13 points from 6 games/);
  assert.equal(l.results.length+l.upcoming.length,42);
 });
 test('Sevens West fixtures replace the placeholder without changing played totals',()=>{
  const list=ask('Newbury Sevens fixtures').items;
  assert.equal(list.length,5);assert.equal(list.filter(s=>/12 Dec 2026/.test(s)).length,4);
  assert.ok(list.some(s=>/Gloucester B v Newbury/.test(s)));
- assert.match(ask('Newbury wins').text,/7 wins, 1 draw and 4 losses from 12/);
+ assert.match(ask('Newbury wins').text,/8 wins, 1 draw and 4 losses from 13/);
 });
 test('Wales and West scorelines reconcile published group goals and outcomes',()=>{
  const region=feeds[3].other_region;assert.equal(region.fixtures.length,28);
@@ -158,7 +158,7 @@ test('both Sevens draws contain exactly ten distinct pairings and four fixtures 
  const west=ask('Newbury Sevens group');assert.match(west.text,/unranked/);assert.match(west.items.join(' '),/Gloucester A.*Gloucester B.*Newbury.*Oxford.*Stroud/);
  assert.equal(ask('Newbury Sevens fixtures').path,'sevens-cup/');
  assert.match(ask('Sevens finals').text,/17 Apr 2027.*not confirmed/);
- assert.match(ask('Newbury wins').text,/7 wins, 1 draw and 4 losses from 12/);
+ assert.match(ask('Newbury wins').text,/8 wins, 1 draw and 4 losses from 13/);
 });
 
 test('assumed Counties Cup awards preserve source observations but never contribute goals or wins',()=>{
@@ -174,3 +174,10 @@ test('assumed Counties Cup awards preserve source observations but never contrib
  assert.match(ask('St Albans Counties Cup wins').text,/0 wins.*0 recorded played games.*1 advancement without playing/);
  assert.doesNotMatch(ask('Newbury goals').text,/under review|provisional/);
 });
+
+ test('5 December results occur once and Newbury fixture is synchronised',()=>{
+ const l=feeds[2], pairs=[['Gloucester',1,2,'Newbury','2026-12-05'],['Woking',1,3,'Dacorum','2026-12-05']];
+ for(const r of pairs){assert.equal(l.results.filter(x=>JSON.stringify(x)===JSON.stringify(r)).length,1);assert.ok(!l.upcoming.some(x=>x[0]===r[0]&&x[1]===r[3]&&x[2]===r[4]));}
+ const n=feeds[0].entries.find(x=>x.id==='NB-15');assert.deepEqual([n.home_score,n.away_score,n.status],[1,2,'completed']);
+ assert.ok(l.upcoming.some(x=>x[0]==='Reigate & Banstead'&&x[1]==='St Albans'&&x[2]==='2026-12-05'));
+ });

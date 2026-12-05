@@ -1,0 +1,112 @@
+{
+  "checked_on": "2026-12-05",
+  "new_results": [
+    [
+      "Gloucester",
+      1,
+      2,
+      "Newbury",
+      "2026-12-05"
+    ],
+    [
+      "Woking",
+      1,
+      3,
+      "Dacorum",
+      "2026-12-05"
+    ]
+  ],
+  "primary_source": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+  "verification": "Live fixtures, table and results grid agree; all standings columns reconcile.",
+  "standings": [
+    [
+      "Newbury",
+      5,
+      4,
+      0,
+      1,
+      19,
+      10,
+      13
+    ],
+    [
+      "Dacorum",
+      6,
+      3,
+      1,
+      2,
+      14,
+      15,
+      13
+    ],
+    [
+      "St Albans",
+      4,
+      2,
+      1,
+      1,
+      17,
+      10,
+      9
+    ],
+    [
+      "Gloucester",
+      5,
+      1,
+      1,
+      3,
+      16,
+      11,
+      8
+    ],
+    [
+      "Reigate & Banstead",
+      3,
+      2,
+      1,
+      0,
+      8,
+      3,
+      8
+    ],
+    [
+      "Wycombe",
+      3,
+      0,
+      0,
+      3,
+      0,
+      22,
+      3
+    ],
+    [
+      "Woking",
+      2,
+      0,
+      0,
+      2,
+      5,
+      8,
+      2
+    ]
+  ],
+  "other_checks": {
+    "national_cup": "ESFA quarter-finals remain unscored.",
+    "counties_cup": "Numerical source observations unchanged; user-directed assumed advancements retained.",
+    "league_cup": "Both regional sources unchanged.",
+    "sevens": "Both groups have ten scheduled 12 December fixtures and no scores.",
+    "girls_trophy": "Entrants only; no scores.",
+    "gpsfa": "Lags the two new league results.",
+    "reigate_st_albans": "No published score."
+  },
+  "newbury": {
+    "played": 13,
+    "won": 8,
+    "drawn": 1,
+    "lost": 4,
+    "goals_for": 36,
+    "goals_against": 21,
+    "clean_sheets": 3,
+    "unplayed_advancements": 2
+  }
+}

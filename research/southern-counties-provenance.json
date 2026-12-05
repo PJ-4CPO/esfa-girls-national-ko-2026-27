@@ -162,6 +162,28 @@
       "source_url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
       "independently_rechecked_on": "2026-12-01",
       "verification_status": "live_fixtures_and_standings_reconcile"
+    },
+    {
+      "home": "Gloucester",
+      "away": "Newbury",
+      "home_score": 1,
+      "away_score": 2,
+      "match_date": "2026-12-05",
+      "source_type": "live_competition_match_centre",
+      "source_url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+      "independently_rechecked_on": "2026-12-05",
+      "verification_status": "live_fixtures_results_grid_and_standings_reconcile"
+    },
+    {
+      "home": "Woking",
+      "away": "Dacorum",
+      "home_score": 1,
+      "away_score": 3,
+      "match_date": "2026-12-05",
+      "source_type": "live_competition_match_centre",
+      "source_url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+      "independently_rechecked_on": "2026-12-05",
+      "verification_status": "live_fixtures_results_grid_and_standings_reconcile"
     }
   ],
   "candidate_sources": [
@@ -283,14 +305,14 @@
   ],
   "unverified_private_results": "Excluded deliberately; never put privately reported scores in this repository.",
   "source_audit": {
-    "checked_on": "2026-12-01",
+    "checked_on": "2026-12-05",
     "primary_url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
     "cross_check_url": "https://www.gpsfa.com/cups/berkshire-league/",
-    "verified_independent_scores": 12,
+    "verified_independent_scores": 14,
     "new_scores_found": 2,
-    "organiser_status": "Live LeagueHub365 table matches supplied screenshot, all seven rows reconcile to 12 explicit results. Gloucester lags by two results.",
+    "organiser_status": "Live LeagueHub365 fixtures, results grid and all seven standings rows reconcile to 14 explicit results. GPSFA cross-check lags the two 5 December results.",
     "total_season_matches": 42,
-    "total_basis": "12 results plus 30 explicit unplayed fixtures. No generated pairings.",
+    "total_basis": "14 results plus 28 explicit unplayed fixtures. No generated pairings.",
     "fixture_scope": "Full published fixture list, including postponed and undated games."
   },
   "model_audit": {

@@ -226,3 +226,10 @@ Added Sevens Cup navigation on all six pages, preserving two-column mobile navig
 ## 3 December 2026 — Counties Cup assumed awarded advancements
 
 Paul directed Newbury–Oxford and St Albans–Merton to be represented as passes after presumed opponent forfeiture. These are user-directed working assumptions, not independently verified concessions. Both feeds now store null scores and advancing winners; cup result type is assumed-awarded with awardBasis assumed. Original GPSFA 1–0 and LeagueHub365 2–0 observations remain in each result's published_observations. Cards use existing A/dash and outcome edges; no score-under-review label. Do not restore either numerical score without explicit match-specific evidence. Q&A result lists include advancements separately from played scores. Newbury: 12 played, 7W/1D/4L, 34GF/20GA, 3 clean sheets, plus two unplayed advancements (Barnet and Oxford). Quarter-final pairings/dates unchanged.
+
+
+## 5 December 2026 — two Counties League results
+
+Live LeagueHub365 fixtures, results grid and table confirm Gloucester 1–2 Newbury and Woking 1–3 Dacorum. Added both once, removed their unplayed entries and completed Newbury NB-15. League now has 14 results and 28 unplayed fixtures (42 total). Published standings order preserved: Newbury, Dacorum, St Albans, Gloucester, Reigate & Banstead, Wycombe, Woking. Newbury lead with 13 points from five games (4W/0D/1L, 19GF/10GA). All standings columns reconcile to recorded scores using 3/2/1 points.
+
+Newbury across competitions: 13 played, 8W/1D/4L, 36GF/21GA, three clean sheets, plus two unplayed advancements. Next dated fixtures are four Sevens games on 12 December. Other competition sources were checked and unchanged; Reigate–St Albans has no score. GPSFA lags today's two league results. See research/source-audit-2026-12-05.json. Existing Counties Cup assumed awards are preserved.
