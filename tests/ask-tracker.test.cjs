@@ -99,7 +99,7 @@ test('Stockport shootout uses home-away penalty fields but describes winner firs
 });
 
 test('league source results reconcile every standings column and fixture coverage',()=>{
- const l=feeds[2];assert.equal(l.results.length,14);
+ const l=feeds[2];assert.equal(l.results.length,l.state.recorded_results);
  for(const [team,p,w,d,loss,gf,ga,pts] of l.standings){
    const games=l.results.filter(r=>r[0]===team||r[3]===team);
    const scores=games.map(r=>r[0]===team?[r[1],r[2]]:[r[2],r[1]]);
@@ -179,7 +179,7 @@ test('assumed Counties Cup awards preserve source observations but never contrib
  const l=feeds[2], pairs=[['Gloucester',1,2,'Newbury','2026-12-05'],['Woking',1,3,'Dacorum','2026-12-05']];
  for(const r of pairs){assert.equal(l.results.filter(x=>JSON.stringify(x)===JSON.stringify(r)).length,1);assert.ok(!l.upcoming.some(x=>x[0]===r[0]&&x[1]===r[3]&&x[2]===r[4]));}
  const n=feeds[0].entries.find(x=>x.id==='NB-15');assert.deepEqual([n.home_score,n.away_score,n.status],[1,2,'completed']);
- assert.ok(l.upcoming.some(x=>x[0]==='Reigate & Banstead'&&x[1]==='St Albans'&&x[2]==='2026-12-05'));
+ assert.ok(l.results.some(x=>x[0]==='Reigate & Banstead'&&x[3]==='St Albans'&&x[4]==='2026-12-05'));
  });
 
 test('named summaries combine match statistics with the correct published tables',()=>{
@@ -197,7 +197,7 @@ test('all-team summaries cover each exact team and honour competition filters',(
  assert.equal(league.items.length,7);
  assert.match(league.items.find(s=>s.startsWith('Newbury ·')),/P 5 · W 4 D 0 L 1 · GF 19 GA 10/);
  const all=ask('All teams summary');assert.equal(all.items.length,data.teams.length);
- assert.equal(all.items.filter(s=>s.startsWith('Gloucester A ·')).length,1);
+ assert.equal(all.items.filter(s=>s.startsWith('Gloucester ·')).length,1);
  assert.equal(all.items.filter(s=>s.startsWith('Gloucester B ·')).length,1);
  const cup=ask('All teams Counties Cup summary');
  assert.match(cup.items.find(s=>s.startsWith('Newbury ·')),/P 0.*GF 0 GA 0.*1 unplayed advancement/);
@@ -211,3 +211,12 @@ test('League Cup table queries include the named team region or all regional gro
 });
 
 test('unknown team summaries do not silently use Newbury',()=>{assert.match(ask('Arsenal summary').text,/don’t recognise/);assert.match(ask('Saint Albans summary').text,/St Albans:/);});
+
+test('first-team aliases share a profile and B squads retain their own fixtures',()=>{
+ for(const name of ['Gloucester','Woking']){
+  assert.deepEqual(ask(name+' A summary'),ask(name+' summary'));
+  assert.deepEqual(ask('How many games have '+name+' A won?'),ask('How many games have '+name+' won?'));
+  assert.ok(!data.teams.includes(name+' A'));
+  assert.ok(data.teams.includes(name+' B'));
+ }
+});

@@ -1,0 +1,8 @@
+a.team-link{color:inherit;text-decoration:underline;text-decoration-color:currentColor;text-decoration-thickness:1px;text-underline-offset:.18em}
+a.team-link:focus-visible,.profile-page :focus-visible{outline:2px solid #ffa653;outline-offset:3px}
+.profile-page{margin:0;background:#101011;color:#fafafa;font:1rem/1.55 system-ui,sans-serif}
+.profile-page main{max-width:52rem;margin:auto;padding:1.5rem clamp(1rem,4vw,3rem) 4rem}
+.profile-page a{color:#ffd0a0}.profile-page h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.1}
+.profile-page section{padding:.7rem 1.2rem;margin:1rem 0;background:#1b1918;border-radius:.8rem;border-left:3px solid #eb832b}
+.profile-page ul{list-style:none;padding:0}.profile-page li{padding:.55rem 0;border-bottom:1px solid #48413b}
+.profile-page select{font:inherit;padding:.4rem;border-radius:.4rem}

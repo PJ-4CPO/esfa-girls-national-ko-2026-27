@@ -18,15 +18,10 @@
   const footer=element('p','ask-footnote','Answers use the site’s stored data. Awarded ties are separate from played results.');
   const voiceNote=element('p','ask-voice-note','Voice uses your browser’s speech service and may send audio to its provider. Review the text before pressing Ask.');
   dialog.append(header,intro,picker,suggestions,log,form,status,voiceNote,footer);document.body.append(button,dialog);
-  let dataPromise,context={};
+  let context={};
   const voice=TrackerVoice.bind({button:mic,input,status,Recognition:window.SpeechRecognition||window.webkitSpeechRecognition,isOpen:()=>dialog.open});
   if(mic.disabled)voiceNote.textContent='You can also use the microphone on your phone’s keyboard.';
-  function load() {
-    if(!dataPromise) dataPromise=Promise.all(['newbury-fixtures/data.json','data.json','southern-counties-league/data.json','southern-counties-league-cup/data.json','southern-counties-cup/data.json','sevens-cup/data.json'].map(async path=>{
-      const response=await fetch(new URL(path,base),{cache:'no-cache'});if(!response.ok)throw Error('Feed unavailable');return response.json();
-    })).then(feeds=>TrackerAnswers.build(feeds)).catch(error=>{dataPromise=null;throw error;});
-    return dataPromise;
-  }
+  const load=TeamProfiles.load;
   async function ask(question) {
     if(send.disabled||!question.trim())return;
     const entry=element('section','ask-turn');entry.append(element('h3','ask-question-text',question));log.append(entry);voice.cancel();send.disabled=true;mic.disabled=true;suggestions.querySelectorAll('button').forEach(b=>b.disabled=true);status.textContent='Checking recorded data…';

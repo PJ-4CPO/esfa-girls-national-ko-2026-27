@@ -7,7 +7,10 @@
   const pages = {national:'national-ko/',league:'southern-counties-league/',leagueCup:'southern-counties-league-cup/',cup:'southern-counties-cup/',sevens:'sevens-cup/'};
   const labels = {national:'National Cup',league:'Counties League',leagueCup:'League Cup',cup:'Counties Cup',sevens:'Sevens Cup'};
   const clean = s => String(s || '').toLowerCase().replace(/[’']/g,'').replace(/saint albans/g,'st albans').replace(/[^a-z0-9]+/g,' ').trim();
-  const canonical = s => ({'oxford city':'Oxford','high wycombe':'Wycombe','reigate':'Reigate & Banstead','st. albans':'St Albans'}[String(s).toLowerCase()] || s);
+  const canonical = value => {
+    const s = typeof value === 'string' ? value.replace(/ A$/i, '') : value;
+    return ({'oxford city':'Oxford','high wycombe':'Wycombe','reigate':'Reigate & Banstead','st. albans':'St Albans'}[String(s).toLowerCase()] || s);
+  };
   const scored = m => Number.isInteger(m.hs) && Number.isInteger(m.as) && m.status === 'completed';
   function comp(text) {
     const q=clean(text);
@@ -23,6 +26,7 @@
     const [nb,national,league,lc,cup,sevens] = feeds;
     const matches=[];
     function add(m,primary=false) {
+      m.homeLabel=m.home; m.awayLabel=m.away; m.winner=canonical(m.winner);
       m.home=canonical(m.home);m.away=canonical(m.away);
       // Newbury's chronological feed is authoritative for its matches and dates.
       if (!primary && [m.home,m.away].includes('Newbury')) return;
@@ -47,7 +51,7 @@
       const group=sevens?.groups.find(g=>g.fixtures.some(f=>canonical(f.home)===m.home&&canonical(f.away)===m.away&&f.date===m.date));
       if(group)m.region=group.id;
     }
-    const teams=[...new Set(matches.flatMap(m=>[m.home,m.away]).filter(t=>t&&!/TBC|winner|loser/i.test(t)))];
+    const teams=[...new Set([...matches.flatMap(m=>[m.home,m.away]),...national.teams.map(r=>r[0]),...lc.finals.events.flatMap(e=>e.teams),...sevens.groups.flatMap(g=>g.standings.map(r=>r.name))].map(canonical).filter(t=>t&&!/TBC|winner|loser/i.test(t)))];
     return {matches,teams,league,lc,national,cup,sevens};
   }
   function tableGroups(data, competition) {
@@ -89,7 +93,7 @@
     const bareSubject=!found.length?q.match(/^([a-z]+(?: [a-z]+)?) (?:wins|losses|results|fixtures|biggest win|summary|statistics|stats|overview|season summary)$/)?.[1]:null;
     if(bareSubject&&!['our','their','season','all','all teams','every team','each team','league','national cup','counties cup','county cup','league cup'].includes(bareSubject)) return reply('I don’t recognise that team in the stored tracker data. Try a team listed in the competition pages.');
     if(/\bcup\b/.test(q)&&!comp(question)&&!previous.competition) return reply('Which cup do you mean? Please specify National Cup, League Cup, Counties Cup or Sevens Cup.');
-    if(subject && !data.teams.some(t=>clean(t)===subject) && !['we','they','newbury district'].includes(subject)) return reply('I don’t recognise that team in the stored tracker data. Try Newbury or a team listed in the competition pages.');
+    if(subject && !data.teams.some(t=>clean(t)===clean(canonical(subject))) && !['we','they','newbury district'].includes(subject)) return reply('I don’t recognise that team in the stored tracker data. Try Newbury or a team listed in the competition pages.');
     if(/which team.*most|who.*most wins|compare/.test(q)) return reply('I can show a named team’s recorded results or a competition table. Try “Counties League table” or “Newbury wins”.');
     if (!q) return reply('Ask about wins, results, goals, upcoming fixtures, standings or cup rounds.');
     if ((q.match(/\b20\d{2}\b/g)||[]).some(y=>!['2026','2027'].includes(y)) || /last season|2025|2024|boys|sophia|player|scorer|kickoff|kick off|what time|predict|probabilit|odds/.test(q)) return reply('I can answer questions about the recorded 2026/27 district girls’ team data. I don’t hold player statistics, earlier seasons or predictions.');
@@ -97,7 +101,7 @@
     const allTeams=/all teams|every team|each team|team summaries/.test(q);
     if(summary||allTeams) {
       const relevant=data.matches.filter(m=>!competition||m.competition===competition);
-      const teams=allTeams?data.teams.filter(t=>relevant.some(m=>[m.home,m.away].includes(t))||tableGroups(data,competition).some(g=>g.rows.some(r=>canonical(r.name)===t))).sort((a,b)=>a.localeCompare(b,'en-GB')):[team];
+      const teams=allTeams?data.teams.filter(t=>!competition||relevant.some(m=>[m.home,m.away].includes(t))||tableGroups(data,competition).some(g=>g.rows.some(r=>canonical(r.name)===t))).sort((a,b)=>a.localeCompare(b,'en-GB')):[team];
       if(allTeams)return reply(`Recorded ${competition?labels[competition]+' ':''}team summaries for 2026/27. Played scorelines only; unplayed advancements are separate. Coverage varies by team and competition. A/B squads remain separate.`,teams.map(t=>t+' · '+statLine(stats(relevant,t))+tableGroups(data,competition).flatMap(g=>g.rows.filter(r=>canonical(r.name)===t).map(r=>' · '+g.name+': '+(r.played===0?'unranked':'position '+r.position)+', '+r.points+' pts')).join('')),competition?pages[competition]:'southern-counties-league/');
       const totals=stats(relevant,team);
       const items=[];
@@ -195,8 +199,5 @@
     }
     return reply('Try “How many games have Newbury won?”, “Newbury’s biggest win”, “Who are Newbury playing next?” or “Counties League table”. You can name another team or competition. I can only answer the supported questions from stored tracker data.');
   }
-  return {build,answer,describe};
+  return {build,answer,describe,canonical,stats,labels,tableGroups};
 });
-
-
-
