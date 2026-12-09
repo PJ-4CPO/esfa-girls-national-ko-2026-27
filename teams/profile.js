@@ -9,25 +9,62 @@
     root.replaceChildren();
     if(!data.teams.includes(name)){
       if(requested)root.append(el('p','Choose a team to view its season.'));
-      const list=el('ul','');
+      const list=el('ul','');list.className='team-directory model';
       for(const team of [...data.teams].sort())list.append(el('li',team));
       root.append(list);
       return;
     }
     heading.textContent=name;
     document.title=name+' · Team profile';
-    root.append(el('p','U11 Girls · 2026/27'));
+    
     const matches=data.matches.filter(m=>m.home===name||m.away===name);
     const select=el('select','');
     select.add(new Option('All competitions',''));
     for(const key of new Set(matches.map(m=>m.competition)))if(key)select.add(new Option(TrackerAnswers.labels[key],key));
-    const label=el('label','Competition ');label.append(select);root.append(label);
+    const label=el('label','Competition ');label.className='profile-filter';label.append(select);root.append(label);
     const content=el('div','');root.append(content);
     function section(title,lines){
       if(!lines.length)return;
       const box=el('section',''),list=el('ul','');
-      for(const line of lines)list.append(el('li',line));
+      box.className='model';
+      const isMatches=title==='Results'||title==='Fixtures';
+      list.className=isMatches?'fixtures profile-list':'profile-list record-list';
+      for(const line of lines){
+        const item=el('li','');
+        if(isMatches)item.append(matchCard(line));
+        else item.textContent=line;
+        list.append(item);
+      }
       box.append(el('h2',title),list);content.append(box);
+    }
+    function matchCard(m){
+      const block=el('div','');
+      const played=m.status==='completed'&&Number.isInteger(m.hs)&&Number.isInteger(m.as);
+      const outcome=MatchOutcome.classify(m.home,m.away,played?m.hs:null,played?m.as:null,m.winner);
+      const formatDate=value=>new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T12:00:00Z'));
+      const date=m.date?formatDate(m.date):m.expected?'Expected '+formatDate(m.expected):m.playBy?'Play by '+formatDate(m.playBy):'Date TBC';
+      const details=[TrackerAnswers.labels[m.competition],date];
+      if(m.status==='advanced')details.push('A = advanced');
+      if(m.status==='postponed')details.push('Postponed');
+      if(m.scoreDisputed)details.push('Score under review');
+      block.append(el('small',details.filter(Boolean).join(' · ')));
+      const card=el('div','');
+      card.className='fixture';
+      MatchOutcome.decorate(card,outcome);
+      if(m.status==='postponed')card.classList.add('profile-postponed');
+      const middle=el('span','');middle.className='mid';
+      const score=el('strong',played?m.hs+'–'+m.as:m.status==='advanced'?(m.winner===m.home?'A –':'– A'):'VS');
+      score.className=played||m.status==='advanced'?'score':'vs';
+      middle.append(score);
+      if(m.meta?.penalties)middle.append(el('small',m.meta.penalties.home+'–'+m.meta.penalties.away+' on penalties'));
+      if(m.event){card.append(el('strong',m.event));}
+      else{
+        card.insertAdjacentHTML('beforeend',MatchOutcome.team(m.homeLabel,outcome.home,'home'));
+        card.append(middle);
+        card.insertAdjacentHTML('beforeend',MatchOutcome.team(m.awayLabel,outcome.away,'away'));
+      }
+      block.append(card);
+      return block;
     }
     function render(){
       content.replaceChildren();
@@ -50,7 +87,7 @@
       const completed=m=>['completed','advanced'].includes(m.status);
       for(const finished of [false,true]){
         const rows=games.filter(m=>completed(m)===finished).sort((a,b)=>!a.date?Number(Boolean(b.date)):!b.date?-1:(finished?-1:1)*a.date.localeCompare(b.date));
-        section(finished?'Results':'Fixtures',rows.map(m=>TrackerAnswers.describe({...m,home:m.homeLabel,away:m.awayLabel})));
+        section(finished?'Results':'Fixtures',rows);
       }
     }
     select.addEventListener('change',render);render();

@@ -1,0 +1,8 @@
+.profile-filter {display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin:1rem 0;font-weight:700}
+.profile-filter select {max-width:100%;font:inherit;color:inherit;background:#172230;border:1px solid #475569;border-radius:.5rem;padding:.55rem}
+.profile-list,.team-directory {list-style:none;padding-inline-start:0}
+.profile-list>li>div>small {display:block;color:#afbdcb;margin:.85rem 0 .35rem}
+.record-list li {padding:.55rem 0;border-bottom:1px solid #334155}
+.team-directory {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr));gap:.75rem;padding:1.25rem}
+.team-directory li a {display:block;padding:.5rem}
+.fixture.profile-postponed {border-inline:4px solid #e8b453}
