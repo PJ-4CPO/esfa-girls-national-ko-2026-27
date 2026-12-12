@@ -577,7 +577,7 @@
     }
   ],
   "quarter_final_review": {
-    "checked_on": "2026-12-02",
+    "checked_on": "2026-12-12",
     "source_url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
     "method": "Live official draw inspected in browser; Round Four contains four fixtures. Default zeroes have no FT/AET and are not results.",
     "play_by": "2027-01-09",
@@ -611,10 +611,10 @@
         "home": "Hull",
         "away": "Newcastle",
         "play_by": "2027-01-09",
-        "match_date": null,
+        "match_date": "2027-01-10",
         "venue": null
       }
     ],
-    "other_results": "Round Three scores unchanged; separate live LeagueHub365 competition pages checked, no additional scorelines."
+    "other_results": "ESFA lists Hull v Newcastle as agreed for 10 January despite the 9 January deadline. All four ties pending. No earlier score changes."
   }
 }

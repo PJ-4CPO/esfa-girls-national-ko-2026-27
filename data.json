@@ -1,7 +1,7 @@
 {
   "state": {
     "competition": "ESFA U11 Girls Inter-Association / National KO 2026/27",
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-12",
     "teams_in_draw": 45,
     "round1_matches": 13,
     "round1_byes": 19,
@@ -945,7 +945,8 @@
       {
         "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
         "playBy": "2027-01-09",
-        "detail": "Match date TBC"
+        "detail": "10 Jan 2027",
+        "matchDate": "2027-01-10"
       }
     ]
   ]

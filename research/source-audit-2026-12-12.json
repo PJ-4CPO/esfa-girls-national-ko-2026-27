@@ -1,0 +1,131 @@
+{
+  "checked_on": "2026-12-12",
+  "observations": [
+    {
+      "url": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+      "result": "ESFA rounds 1–4 verified. Hull v Newcastle agreed 10 Jan. See national-ko-provenance.json."
+    },
+    {
+      "url": "https://www.gpsfa.com/cups/regional-competitons/",
+      "result": "Secondary draw checked. ESFA controls dates."
+    },
+    {
+      "url": "https://leaguehub365.com/c/6l6RneK4RzYsQWHZ0dcK",
+      "result": "Fixtures, results grid and standings checked. 15 scores, 27 outstanding."
+    },
+    {
+      "url": "https://www.gpsfa.com/cups/berkshire-league/",
+      "result": "No further league change verified."
+    },
+    {
+      "url": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
+      "result": "Bracket and fixtures checked. Retain assumed advances for Newbury and St Albans per 3 December conflict policy."
+    },
+    {
+      "url": "https://www.gpsfa.com/southern-counties-cup/",
+      "result": "Earlier numerical discrepancies unresolved."
+    },
+    {
+      "url": "https://leaguehub365.com/c/c3pdPtMzAGeXKzuHSUaH",
+      "result": "Central & East table and 21 results checked."
+    },
+    {
+      "url": "https://leaguehub365.com/c/HmYda8fCBFNuO2upgDnI",
+      "result": "Wales & West four tables and 28 results checked."
+    },
+    {
+      "url": "https://www.gpsfa.com/southern-counties-league-cup/",
+      "result": "League Cup allocations unchanged. Sevens hosts Stroud and St Albans. April 17 allocations blank."
+    },
+    {
+      "url": "https://leaguehub365.com/c/M7KaxUmaPmUtJluX8jKy",
+      "result": "East 10 results and standings verified. St Albans first."
+    },
+    {
+      "url": "https://leaguehub365.com/c/73OTn8iTSHcZvThZylD9",
+      "result": "West 10 results and standings verified. Newbury third. Both tables reconciled to match scores."
+    },
+    {
+      "url": "https://leaguehub365.com/c/2WPJygKMuRRV8BVm5NpQ",
+      "result": "Fixtures tab explicitly empty."
+    },
+    {
+      "url": "https://www.gpsfa.com/information-board/",
+      "result": "No additional relevant score verified."
+    },
+    {
+      "url": "https://www.gpsfa.com/newsdesk/",
+      "result": "No additional relevant score verified."
+    },
+    {
+      "url": "https://www.gpsfa.com/gpsfa-girls-district-squad/",
+      "result": "Girls schedule checked."
+    },
+    {
+      "url": "https://leaguehub365.com/match-centre",
+      "result": "Discovery page only. Exact competitions read interactively."
+    },
+    {
+      "url": "https://schoolssportshub.com/competitions",
+      "result": "Discovery only. No new tracked result confirmed."
+    }
+  ],
+  "participant_checks": [
+    {
+      "url": "https://ksfa.org.uk/inter-district/season-26-27/competitions/primary-cup-draws/girls-super-league/",
+      "result": "No further relevant update identified in retrieved text"
+    },
+    {
+      "url": "https://www.ksfa.org.uk/inter-district/season-26-27/competitions/primary-cup-draws/under-11-girls-development-league/fixtures/",
+      "result": "No further relevant update identified in retrieved text"
+    },
+    {
+      "url": "https://ksfa.org.uk/inter-district/season-26-27/competitions/area-11-div-competitions/under-11-girls-cup/",
+      "result": "No further relevant update identified in retrieved text"
+    },
+    {
+      "url": "https://www.ksfa.org.uk/inter-district/associations/primary/canterbury-sfa/",
+      "result": "No further relevant update identified in retrieved text"
+    },
+    {
+      "url": "https://www.ksfa.org.uk/inter-district/associations/primary/maidstone-psfa/",
+      "result": "No further relevant update identified in retrieved text"
+    },
+    {
+      "url": "https://www.ksfa.org.uk/inter-district/associations/primary/medway-psfa/",
+      "result": "No further relevant update identified in retrieved text"
+    },
+    {
+      "url": "https://www.ksfa.org.uk/inter-district/associations/primary/thanet-psfa/",
+      "result": "No further relevant update identified in retrieved text"
+    },
+    {
+      "url": "https://www.ksfa.org.uk/inter-district/associations/primary/west-kent-psfa/",
+      "result": "No further relevant update identified in retrieved text"
+    },
+    {
+      "url": "https://ksfa.org.uk/inter-district/associations/primary/woking-psfa/",
+      "result": "No further relevant update identified in retrieved text"
+    },
+    {
+      "url": "https://www.wokingprimaryschools.co.uk/girls-district-football.html",
+      "result": "Incomplete access"
+    },
+    {
+      "url": "https://www.wokingprimaryschools.co.uk/woking-psfa-fixtures---results.html",
+      "result": "Incomplete access"
+    },
+    {
+      "url": "https://www.pitchero.com/clubs/brightonschoolsu11/teams/296584",
+      "result": "Incomplete access"
+    },
+    {
+      "url": "https://www.wolverhamptonsfa.org/",
+      "result": "No further relevant update identified in retrieved text"
+    },
+    {
+      "url": "https://x.com/StAlbansSchools",
+      "result": "Incomplete access"
+    }
+  ]
+}
