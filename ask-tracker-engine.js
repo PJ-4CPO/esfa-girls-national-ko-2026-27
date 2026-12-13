@@ -141,7 +141,7 @@
         return event?reply(`${team} are listed in the ${event.name} on ${dateLabel(data.lc.finals.date)} at ${event.location}.`,event.teams,pages.leagueCup):reply(`No League Cup finals allocation is recorded for ${team}.`,[],pages.leagueCup);
       }
       if(competition==='sevens'&&data.sevens) return reply('Sevens Cup: regional tournaments on '+dateLabel(data.sevens.regional_date)+'; Finals / Plate listed for '+dateLabel(data.sevens.finals.date)+'. Newbury’s allocation, venue and opponents are not confirmed.',[],pages.sevens);
-      if(competition==='cup') return reply('Counties Cup: the published draw includes Round One, quarter-finals, semi-finals and final. These are draw stages; they are not all completed.',data.cup.rounds.map(r=>`${r.name} · ${dateLabel(r.date)}${r.venue?' · '+r.venue:''}`),pages.cup);
+      if(competition==='cup') return reply('Counties Cup: the published draw includes Round One, quarter-finals, semi-finals, third-place play-off and final. These are draw stages; they are not all completed.',data.cup.rounds.map(r=>`${r.name} · ${dateLabel(r.date)}${r.venue?' · '+r.venue:''}`),pages.cup);
       const quarterDraw=data.national.round4||[];
       const quarterInfo=r=>r[1]+' v '+r[2]+' · '+(r[5]?.matchDate?dateLabel(r[5].matchDate):'Match date TBC')+' · Play by '+dateLabel(r[5]?.playBy||data.national.round_dates.quarterFinals.playBy);
       if(quarterDraw.length&&/draw|fixtures|pairings/.test(q)) return reply('Published National Cup quarter-final draw. Play-by deadlines are separate from confirmed match dates.',quarterDraw.map(quarterInfo),pages.national);

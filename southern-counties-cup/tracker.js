@@ -24,7 +24,15 @@ async function showDraw() {
 
   function sideLabel(side) {
     if (typeof side === 'string') return side;
-    const feeder = ties.get(side.winnerOf);
+    const feeder = ties.get(side.winnerOf ?? side.loserOf);
+    if (side.loserOf) {
+      const winner = feeder.result?.winner;
+      if (winner) {
+        const teams = [sideLabel(feeder.home), sideLabel(feeder.away)];
+        if (teams.includes(winner)) return teams.find(team => team !== winner);
+      }
+      return 'Loser of ' + feeder.id;
+    }
     if (feeder.result?.winner) return feeder.result.winner;
     if (feeder.id.startsWith('R1-')) return 'Winner of ' + feeder.home + ' v ' + feeder.away;
     return 'Winner of ' + feeder.id;
@@ -61,6 +69,7 @@ async function showDraw() {
         badge.setAttribute('aria-label', result.winner + ' advanced');
         for (const name of [home, away]) add(badge, 'span', name === result.winner ? 'A' : '—', name === result.winner ? 'advanced-team' : 'no-score');
       } else add(middle, 'strong', scored ? result.homeScore + '–' + result.awayScore : 'VS', scored ? 'score' : 'vs');
+      if (/^(QF|SF)-/.test(tie.id)) add(middle, 'small', tie.id);
       add(middle, 'small', scored ? (result.scoreDisputed ? 'SCORE UNDER REVIEW' : 'FINAL') : advanced ? '' : 'SCHEDULED');
       if (!advanced) {
         const detail = [tie.date ? dateLabel(tie.date) : '', tie.venue].filter(Boolean).join(' · ');
@@ -78,7 +87,7 @@ async function showDraw() {
   const matchDate = dateLabel(tie.date ?? round.date);
   let pathway = round.name + ' · ' + matchDate + '.';
   if (tie.result?.winner) {
-    pathway += tie.id === 'F' ? ' ' + tie.result.winner + ' won the cup.' : ' ' + tie.result.winner + ' advance.';
+    pathway += tie.id === '3P' ? ' ' + tie.result.winner + ' finished third.' : tie.id === 'F' ? ' ' + tie.result.winner + ' won the cup.' : ' ' + tie.result.winner + ' advance.';
   } else if (tie.id === 'R1-1') {
     pathway += ' The winner plays away against ' + sideLabel(ties.get('QF-3').home) + ' in the quarter-finals.';
   }

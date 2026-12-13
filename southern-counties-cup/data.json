@@ -1,7 +1,7 @@
 {
   "competition": "Southern Counties Girls’ Cup",
   "season": "2026/27",
-  "checkedOn": "2026-12-03",
+  "checkedOn": "2026-12-13",
   "source": "https://leaguehub365.com/c/L2O1pMxXG1BfT4HnFF8o",
   "rounds": [
     {
@@ -127,6 +127,21 @@
           },
           "away": {
             "winnerOf": "QF-4"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Third-place play-off",
+      "date": "2027-05-15",
+      "ties": [
+        {
+          "id": "3P",
+          "home": {
+            "loserOf": "SF-1"
+          },
+          "away": {
+            "loserOf": "SF-2"
           }
         }
       ]
