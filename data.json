@@ -1,7 +1,7 @@
 {
   "state": {
     "competition": "ESFA U11 Girls Inter-Association / National KO 2026/27",
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-15",
     "teams_in_draw": 45,
     "round1_matches": 13,
     "round1_byes": 19,
@@ -517,7 +517,7 @@
     ]
   ],
   "public_progression": {
-    "Newbury": "Through to the quarter-finals after winning 7–2 at Swansea. Next: away to Merton. Match date TBC; play by 9 January 2027."
+    "Newbury": "Newbury beat Swansea 7–2 and will face Merton away in the quarter-finals on Saturday 9 January 2027 at Raynes Park Sports Ground, Taunton Avenue, SW20 0BH."
   },
   "source": {
     "name": "English Schools’ Football Association (ESFA)",
@@ -907,7 +907,9 @@
       {
         "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
         "playBy": "2027-01-09",
-        "detail": "Match date TBC"
+        "detail": "9 Jan 2027",
+        "matchDate": "2027-01-09",
+        "venue": "Raynes Park Sports Ground, Taunton Avenue, SW20 0BH"
       }
     ],
     [

@@ -32,7 +32,7 @@
       if (!primary && [m.home,m.away].includes('Newbury')) return;
       matches.push(m);
     }
-    for (const m of nb.entries) add({id:m.id,home:m.home,away:m.away,hs:m.home_score,as:m.away_score,status:m.status,winner:m.winner,date:m.date,expected:m.expected_date,playBy:m.play_by,event:m.event_name,scoreDisputed:m.score_disputed,competition:comp(m.competition)},true);
+    for (const m of nb.entries) add({id:m.id,home:m.home,away:m.away,hs:m.home_score,as:m.away_score,status:m.status,winner:m.winner,date:m.date,expected:m.expected_date,venue:m.venue,playBy:m.play_by,event:m.event_name,scoreDisputed:m.score_disputed,competition:comp(m.competition)},true);
     for (const r of league.results) add({home:r[0],hs:r[1],as:r[2],away:r[3],date:r[4],status:'completed',competition:'league'});
     for (const r of league.upcoming) add({home:r[0],away:r[1],date:r[2],status:clean(r[3]),competition:'league'});
     for (const r of lc.results) add({home:r.home,away:r.away,hs:r.home_score,as:r.away_score,date:lc.state.tournament_date,status:'completed',competition:'leagueCup'});
@@ -75,7 +75,7 @@
   function describe(m) {
     const title=m.event?`${m.home} · ${m.event}`:`${m.home} ${scored(m)?`${m.hs}–${m.as}`:'v'} ${m.away}`;
     const date=m.date?dateLabel(m.date):m.expected?`Expected ${dateLabel(m.expected)}; date TBC`:m.playBy?`Date TBC; play by ${dateLabel(m.playBy)}`:'Date TBC';
-    return `${title}${m.meta?.penalties?` · ${m.winner} won ${m.winner===m.home?m.meta.penalties.home:m.meta.penalties.away}–${m.winner===m.home?m.meta.penalties.away:m.meta.penalties.home} on penalties after extra time`:''} · ${labels[m.competition]} · ${date}${m.scoreDisputed?' · Score under review':''}${m.status==='advanced'?` · ${m.winner} advanced without a played score`:m.status==='postponed'?' · Postponed':''}`;
+    return `${title}${m.meta?.penalties?` · ${m.winner} won ${m.winner===m.home?m.meta.penalties.home:m.meta.penalties.away}–${m.winner===m.home?m.meta.penalties.away:m.meta.penalties.home} on penalties after extra time`:''} · ${labels[m.competition]} · ${date}${m.venue?' · '+m.venue:''}${m.scoreDisputed?' · Score under review':''}${m.status==='advanced'?` · ${m.winner} advanced without a played score`:m.status==='postponed'?' · Postponed':''}`;
   }
   function answer(data,question,previous={},today=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/London'})) {
     let q=clean(question);
@@ -97,6 +97,10 @@
     if(/which team.*most|who.*most wins|compare/.test(q)) return reply('I can show a named team’s recorded results or a competition table. Try “Counties League table” or “Newbury wins”.');
     if (!q) return reply('Ask about wins, results, goals, upcoming fixtures, standings or cup rounds.');
     if ((q.match(/\b20\d{2}\b/g)||[]).some(y=>!['2026','2027'].includes(y)) || /last season|2025|2024|boys|sophia|player|scorer|kickoff|kick off|what time|predict|probabilit|odds/.test(q)) return reply('I can answer questions about the recorded 2026/27 district girls’ team data. I don’t hold player statistics, earlier seasons or predictions.');
+    if (/\b(where|venue|address|postcode|location)\b/.test(q) && !/table|position|league standings/.test(q)) {
+      const locations=data.matches.filter(m=>m.venue&&m.status==='scheduled'&&(!competition||m.competition===competition)&&[team,...found].every(t=>[m.home,m.away].includes(t)));
+      if(locations.length) return reply(describe(locations[0]),[],pages[locations[0].competition]);
+    }
     const summary=/summar|statistics|stats|overview|tell me about|how (?:are|is).*doing/.test(q);
     const allTeams=/all teams|every team|each team|team summaries/.test(q);
     if(summary||allTeams) {
@@ -143,7 +147,7 @@
       if(competition==='sevens'&&data.sevens) return reply('Sevens Cup: regional tournaments on '+dateLabel(data.sevens.regional_date)+'; Finals / Plate listed for '+dateLabel(data.sevens.finals.date)+'. Newbury’s allocation, venue and opponents are not confirmed.',[],pages.sevens);
       if(competition==='cup') return reply('Counties Cup: the published draw includes Round One, quarter-finals, semi-finals, third-place play-off and final. These are draw stages; they are not all completed.',data.cup.rounds.map(r=>`${r.name} · ${dateLabel(r.date)}${r.venue?' · '+r.venue:''}`),pages.cup);
       const quarterDraw=data.national.round4||[];
-      const quarterInfo=r=>r[1]+' v '+r[2]+' · '+(r[5]?.matchDate?dateLabel(r[5].matchDate):'Match date TBC')+' · Play by '+dateLabel(r[5]?.playBy||data.national.round_dates.quarterFinals.playBy);
+      const quarterInfo=r=>r[1]+' v '+r[2]+' · '+(r[5]?.matchDate?dateLabel(r[5].matchDate):'Match date TBC')+(r[5]?.venue?' · '+r[5].venue:'')+(r[5]?.matchDate?'':' · Play by '+dateLabel(r[5]?.playBy||data.national.round_dates.quarterFinals.playBy));
       if(quarterDraw.length&&/draw|fixtures|pairings/.test(q)) return reply('Published National Cup quarter-final draw. Play-by deadlines are separate from confirmed match dates.',quarterDraw.map(quarterInfo),pages.national);
       const rows=data.national.round3;
       const roundWinner=r=>Number.isInteger(r[3])&&Number.isInteger(r[4])?(r[3]>r[4]?r[1]:r[4]>r[3]?r[2]:r[5]?.winner):r[5]?.winner;

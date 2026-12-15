@@ -237,7 +237,7 @@
             "Next opponent: " +
               opp +
               " · " +
-              (last.playBy ? "play by " + date(last.playBy) : date(last.date)) +
+              (last.date ? date(last.date) : last.playBy ? "play by " + date(last.playBy) : date(last.date)) +
               ".",
           );
         if (k === "national" && i === 3)
@@ -397,6 +397,7 @@
         [
           labels[m.competition],
           m.event,
+          m.venue,
           post
             ? "Postponed"
             : m.date

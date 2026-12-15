@@ -1,7 +1,7 @@
 {
   "state": {
     "title": "Newbury District U11 Girls — Fixtures & Results 2026/27",
-    "as_of": "2026-12-12",
+    "as_of": "2026-12-15",
     "scope": "Only Newbury's district representative girls' matches in the tracked competitions. Dates and scores reflect existing source records; future fixtures may move.",
     "quality": "Verified results are separated from scheduled, tentative, postponed and projected items."
   },
@@ -359,16 +359,17 @@
     },
     {
       "id": "NB-30",
-      "date": null,
+      "date": "2027-01-09",
       "competition": "ESFA Girls’ National Knockout",
       "home": "Merton",
       "away": "Newbury",
       "home_score": null,
       "away_score": null,
       "status": "scheduled",
-      "note": "Quarter-final · Match date TBC · Play by 9 Jan 2027",
+      "note": "Quarter-final · Raynes Park Sports Ground, Taunton Avenue, SW20 0BH",
       "play_by": "2027-01-09",
-      "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946"
+      "source": "https://www.schoolsfootball.org/competitions/fixtures/year/2026-2027/946",
+      "venue": "Raynes Park Sports Ground, Taunton Avenue, SW20 0BH"
     }
   ]
 }
